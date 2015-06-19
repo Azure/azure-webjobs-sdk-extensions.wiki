@@ -20,4 +20,5 @@ Another common pattern with extensions is for them to define their own custom co
 
 The configuration object can then be passed through to your IExtensionConfigProvider instance to be used at runtime.
 
-The IExtensionConfigProvider instance that the configuration extension method registers is the next thing we should discuss. This is a simple interface to implement - there is a single Initialize method taking a context object. You can see the TimersExtensionConfig implementation [here in the source](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Timers/Config/TimersExtensionConfig.cs).
+The IExtensionConfigProvider instance that the configuration extension method registers is the next thing we should discuss. This is a simple interface to implement - there is a single Initialize method taking a context object. You can see the TimersExtensionConfig implementation [here in the source](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Timers/Config/TimersExtensionConfig.cs). The extension config implementation will also use the IExtensionConfigProvider this time to actually register the extension bindings (one or more). It will register **ITriggerBindingProvider** implementations for trigger bindings, and **IBindingProvider** implementations for non trigger bindings.
+
