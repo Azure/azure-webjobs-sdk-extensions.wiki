@@ -1,1 +1,1 @@
-Welcome to the azure-webjobs-sdk-extensions wiki!
+Welcome to the **WebJobs SDK Extensions** wiki!
