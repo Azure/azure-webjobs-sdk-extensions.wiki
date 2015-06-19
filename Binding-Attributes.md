@@ -13,4 +13,4 @@ The **QueueTriggerAttribute** and **BlobAttribute** types define the programming
 * What does the user need to provide/configure for the binding?
 * What parameter types should the binding support (e.g. the above sample shows how QueueTrigger supports binding a message to a POCO object)? Good bindings support a variety of parameter types making them flexible. [See the WebJobs SDK Quick Reference](http://go.microsoft.com/fwlink/?linkid=524028&clcid=0x409) for examples of the types supported by the built in bindings.
 
-The goal is to address customer requirements as simply and concisely as possible, following the WebJobs SDK easy to use declarative attribute model. 
+The goal is to address customer requirements as simply and concisely as possible, following the WebJobs SDK easy to use declarative attribute model.
