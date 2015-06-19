@@ -10,4 +10,4 @@ In summary, these pages are a short tutorial on how to write your own binding ex
 
 * Design the declarative attribute model for your binding(s)
 * Implement [extension registration](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Extension-Registration)
-* Implement the actual bindings ([trigger bindings](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Trigger-Binding-Extensions) or non-trigger bindings)
+* Implement the actual bindings ([trigger bindings](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Trigger-Binding-Extensions) or [non-trigger bindings](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Binding-Extensions))
