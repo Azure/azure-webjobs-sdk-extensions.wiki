@@ -32,7 +32,7 @@ The IExtensionConfigProvider instance that the configuration extension method re
         IExtensionRegistry extensions = context.Config.GetService<IExtensionRegistry>();
 
         // register our trigger binding provider
-        TimersTriggerAttributeBindingProvider triggerBindingProvider = new      TimersTriggerAttributeBindingProvider(_config);
+        var triggerBindingProvider = new TimersTriggerAttributeBindingProvider(_config);
         extensions.RegisterExtension<ITriggerBindingProvider>(triggerBindingProvider);
     }
 
