@@ -37,3 +37,5 @@ The IExtensionConfigProvider instance that the configuration extension method re
     }
 
 The extension config implementation will also use the IExtensionRegistry, this time to actually register the extension bindings (one or more). It will register **ITriggerBindingProvider** implementations for trigger bindings, and **IBindingProvider** implementations for non trigger bindings.
+
+To understand binding providers and their responsibilities, see [The Binding Process](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/The-Binding-Process).
