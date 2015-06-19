@@ -1,4 +1,17 @@
 A **trigger binding** is a binding that listens for external events and causes a job function to be invoked when they occur. To understand how the binding fits into the larger binding process, see [The Binding Process](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/The-Binding-Process).
 
-A factory pattern is used to create trigger bindings. An **ITriggerBindingProvider** is the factory and is used to create **ITriggerBinding** instances. Let's look at the TimerTrigger as an example:
+## Binding Provider
+
+A factory pattern is used to create trigger bindings. An **ITriggerBindingProvider** is the factory and is used to create **ITriggerBinding** instances. Take a look at [TimerTriggerAttributeBindingProvider](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Timers/Triggers/TimerTriggerAttributeBindingProvider.cs) as an example. It's **TryCreateAsync** method is called by the runtime for all job parameters, giving it a chance to return a binding. In general the implementation of **TryCreateAsync** will:
+
+* inspect the ParameterInfo to see if it has the specific binding attribute applied to it (in this case TimerTriggerAttribute)
+* if so, the provider constructs and returns an **ITriggerBinding** for the parameter
+
+## Binding
+
+An **ITriggerBinding** instance is what is used by the runtime bind process to do all the heavy lifting. It is responsible for:
+
+* binding to a parameter for a particular function invocation (**BindAsync**)
+* creating listener factories for listening to the event source (**CreateListenerFactory**)
+* returning a **ParameterDescriptor** describing the trigger parameter. Among other things, the ParameterDescriptor is the mechanism used to integrate with the WebJobs SDK Dashboard - it can return **ParameterDisplayHints** which dictate how the parameter is shown in the Dashboard.
 
