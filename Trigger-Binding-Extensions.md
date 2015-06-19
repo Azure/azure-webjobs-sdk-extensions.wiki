@@ -1,1 +1,1 @@
-A **trigger binding** is a binding that listens for external events and causes a job function to be invoked when they occur.
+A **trigger binding** is a binding that listens for external events and causes a job function to be invoked when they occur. To understand how the binding fits into the larger binding process, see [The Binding Process](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/The-Binding-Process).
