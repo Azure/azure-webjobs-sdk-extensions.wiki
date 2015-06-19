@@ -36,5 +36,5 @@ The IExtensionConfigProvider instance that the configuration extension method re
         extensions.RegisterExtension<ITriggerBindingProvider>(triggerBindingProvider);
     }
 
-The extension config implementation will also use the IExtensionConfigProvider this time to actually register the extension bindings (one or more). It will register **ITriggerBindingProvider** implementations for trigger bindings, and **IBindingProvider** implementations for non trigger bindings.
+The extension config implementation will also use the IExtensionRegistry, this time to actually register the extension bindings (one or more). It will register **ITriggerBindingProvider** implementations for trigger bindings, and **IBindingProvider** implementations for non trigger bindings.
 
