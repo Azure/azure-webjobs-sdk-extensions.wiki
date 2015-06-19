@@ -4,7 +4,7 @@ There are two main types of binding extensions:
 * **Trigger Bindings** are bindings that monitor external event sources and cause a job function to be executed when they occur. An example is the QueueTriggerAttribute binding (e.g. `[QueueTrigger("myqueue")]`).
 * **Non-Trigger Bindings** are bindings to an external storage system. An example is the TableAttribute binding (e.g. `[Table("mytable")]`) which allows a job function to read/write to an Azure Storage Table.
 
-In addition being able to author new custom binding types, existing bindings can also make themselves customizable. For example, the TableAttribute binding can be customized to allow it to bind to types other than the built in types supported. We'll cover examples of that in this wiki as well.
+In addition being able to author new custom binding types, existing bindings can also make themselves customizable. For example, the TableAttribute binding can be customized to allow it to bind to types other than the built in types supported. We'll cover examples of that in this wiki as well (see [Binding Customization](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Binding-Customization)).
 
 In summary, these pages are a short tutorial on how to write your own binding extensions. The fully functional binding extensions contained in this repository serve as code samples on how to write an extension. Authoring an extension boils down to the following steps:
 
