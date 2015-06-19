@@ -17,7 +17,7 @@ This method is responsible for binding to a parameter for a particular function 
 
 ### CreateListenerFactory
 
-The runtime will call this method to get the listener factory used to return listeners for the trigger event source.
+The runtime will call this method to get the listener factory used to create listeners for the trigger event source.
 
 The runtime will pass the listener factory a **ITriggeredFunctionExecutor** instance, which is what the listener should use to call back into the runtime when an event is triggered. In the timer example, the executor is **ITriggeredFunctionExecutor<TimerInfo>**. When the timer listener fires it calls back into the runtime with a TimerInfo value. The runtime will then flow that value back through **BindAsync** during the bind process when the function is invoked.
 
