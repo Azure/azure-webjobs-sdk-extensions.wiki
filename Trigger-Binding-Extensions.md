@@ -1,0 +1,1 @@
+A **trigger binding** is a binding that listens for external events and causes a job function to be invoked when they occur.
