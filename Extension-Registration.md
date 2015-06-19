@@ -1,0 +1,1 @@
+Binding extensions register themselves with the `JobHostConfiguration` by getting the `IExtensionRegistry` service instance from the configuration (`JobHostConfiguration` is an `IServiceProvider`), and using that interface to register one or binding extensions.
