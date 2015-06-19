@@ -23,7 +23,7 @@ The runtime will pass the listener factory a **ITriggeredFunctionExecutor** inst
 
 ### BindingDataContract
 
-This property returns the the binding data contract the that the binding exposes. This is how the binding exposes binding parameters that can be used in binding expressions of other parameter attributes. A good example of this can be seen in [FileTriggerBinding](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Files/Bindings/FileTriggerBinding.cs). Consider the following job function:
+This property returns the the **binding data contract** the that the binding exposes. This is how the binding exposes binding parameters that can be used in binding expressions of other parameter attributes. A good example of this can be seen in [FileTriggerBinding](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Files/Bindings/FileTriggerBinding.cs). Consider the following job function:
 
     public static void ImportFile(
         [FileTrigger(@"import\{name}", "*.dat", autoDelete: true)] FileStream file,
@@ -33,9 +33,9 @@ This property returns the the binding data contract the that the binding exposes
             ...
         }
 
-The **binding data contract** will capture and include the "name" parameter from the "import\\{name}" binding expression. That value will then be available to the bind process of other parameters, in this case both to the BlobAttribute as well as the "string name" parameter. At runtime the actual file name that caused the trigger to fire will be flowed to all these other bindings using this contract. The file trigger also adds a "FileTrigger" binding parameter of type FileSystemEventArgs. This allows a job function to define a parameter "FileSystemEventArgs fileTrigger" which will be bound to the FileSystemEventArgs that caused the function to be triggered. You'll see a similar pattern in all the built in bindings. A list of the "Binding Parameters" for the various bindings can be found in the [WebJobs SDK Quick Reference](http://go.microsoft.com/fwlink/?linkid=524028&clcid=0x409). 
+The **binding data contract** will capture and include the "name" parameter from the "import\\{name}" binding expression. That value will then be available to the bind process of other parameters, in this case both to the BlobAttribute container expression "processed/{name}" as well as the "string name" parameter. At runtime the actual file name that caused the trigger to fire will be flowed to all these other bindings using this contract. The file trigger also adds a "FileTrigger" binding parameter of type FileSystemEventArgs. This allows a job function to define a parameter "FileSystemEventArgs fileTrigger" which will be bound to the FileSystemEventArgs that caused the function to be triggered. You'll see a similar pattern in all the built in bindings. A list of the "Binding Parameters" for the various bindings can be found in the [WebJobs SDK Quick Reference](http://go.microsoft.com/fwlink/?linkid=524028&clcid=0x409). 
 
-The counterpart to the binding contract is the **binding data** which is is produced during BindAsync according to the contract and returned. The binding data is a **Dictionary<string, object>** of values corresponding to the binding contract, and is what the runtime uses to get binding values. The binding data from the various parameters of a function are accumulated and made available to all other bindings.
+The counterpart to the binding contract is the **binding data** which is is produced during BindAsync according to the contract and returned via the **ITriggerData** returned from BindAsync. The binding data is a **Dictionary<string, object>** of values corresponding to the binding contract, and is what the runtime uses to get binding values. The binding data from the various parameters of a function are accumulated and made available to all other bindings.
 
 ### ToParameterDescriptor
 
