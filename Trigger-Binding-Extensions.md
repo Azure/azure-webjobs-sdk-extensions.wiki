@@ -9,7 +9,7 @@ A factory pattern is used to create trigger bindings. An **ITriggerBindingProvid
 
 ## Binding
 
-An **ITriggerBinding** instance is what is used by the runtime bind process to do all the heavy lifting. It is responsible for:
+An **ITriggerBinding** instance is what is used by the runtime bind process to do all the heavy lifting. It implements the following methods.
 
 ### BindAsync
 
