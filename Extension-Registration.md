@@ -9,7 +9,7 @@ Let's look at the TimerTrigger extension in this repository as an example to hop
 
 Binding extensions register themselves using an extension method pattern. **UseTimers** is an extension method on JobHostConfiguration. You can see the implementation of that method [here in the source](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Timers/Config/TimerJobHostConfigurationExtensions.cs). As described above, this method registers an **IExtensionConfigProvider** instance for the timers extension (**TimersExtensionConfig**).
 
-Another common pattern with extensions is for them to define their own custom configuration type, to allow users to provide configuration settings the bindings will use at runtime. The extension method pattern lends itself well to this - the extension can define overrides that take the configuration object, and pass it through. The TimerTrigger and FileTrigger extensions in this repo both have an optional configuration that can be specified. Here's an example:
+Another common pattern with extensions is for them to define their own custom configuration type, to allow users to provide configuration settings the bindings will use at runtime. The extension method pattern lends itself well to this - the extension can define overrides that take the configuration object, and pass it through. The TimerTrigger and FileTrigger extensions in this repo both have an optional configuration that can be specified. Here's an example showing how the files extension allows it's root monitor path to be configured:
 
     JobHostConfiguration config = new JobHostConfiguration();
     FilesConfiguration filesConfig = new FilesConfiguration
@@ -17,3 +17,5 @@ Another common pattern with extensions is for them to define their own custom co
         RootPath = "c:\data\import"
     };
     config.UseFiles(filesConfig);
+
+The configuration object can then be passed through to your IExtensionConfigProvider instance to be used at runtime.
