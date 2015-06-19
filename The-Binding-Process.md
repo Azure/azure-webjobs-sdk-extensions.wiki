@@ -1,4 +1,4 @@
-To understand how bindings work, it helps to understand at a high level the binding both at startup, as well as at runtime.
+To understand how bindings work, it helps to understand at a high level the binding process both at startup, as well as at runtime.
 
 ### Startup Binding
 
