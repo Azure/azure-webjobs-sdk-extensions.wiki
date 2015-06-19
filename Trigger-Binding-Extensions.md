@@ -11,7 +11,7 @@ A factory pattern is used to create trigger bindings. An **ITriggerBindingProvid
 
 An **ITriggerBinding** instance is what is used by the runtime bind process to do all the heavy lifting. It is responsible for:
 
-* binding to a parameter for a particular function invocation (**BindAsync**)
+* binding to a parameter for a particular function invocation (**BindAsync**). This includes performing any conversions required from the runtime parameter value to the trigger value type (in the case of TimerTrigger, converting to a TimerInfo). For example, this conversion process is used when a function is replayed/run from the Dashboard - the input from the Dashboard will be a string, and that string needs to be converted to the correct type. 
 * creating listener factories for listening to the event source (**CreateListenerFactory**)
 * returning a **ParameterDescriptor** describing the trigger parameter. Among other things, the ParameterDescriptor is the mechanism used to integrate with the WebJobs SDK Dashboard - it can return **ParameterDisplayHints** which dictate how the parameter is shown in the Dashboard.
 
