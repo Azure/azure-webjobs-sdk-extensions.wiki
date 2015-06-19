@@ -9,5 +9,5 @@ In addition being able to author new custom binding types, existing bindings can
 In summary, these pages are a short tutorial on how to write your own binding extensions. In addition, the binding extensions contained in this repository serve as code samples on how to write an extension. Authoring an extension boils down to the following steps:
 
 * Design the declarative attribute model for your binding(s)
-* Implement extension registration
+* Implement [extension registration](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Extension-Registration)
 * Implement the actual bindings
