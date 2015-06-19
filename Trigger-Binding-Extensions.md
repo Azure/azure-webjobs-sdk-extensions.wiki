@@ -19,6 +19,8 @@ This method is responsible for binding to a parameter for a particular function 
 
 The runtime will call this method to get the listener factory used to return listeners for the trigger event source.
 
+The runtime will pass the listener factory a **ITriggeredFunctionExecutor** instance, which is what the listener should use to call back into the runtime when an event is triggered. In the timer example, the executor is **ITriggeredFunctionExecutor<TimerInfo>**. When the timer listener fires it calls back into the runtime with a TimerInfo value. The runtime will then flow that value back through **BindAsync** during the bind process when the function is invoked.
+
 ### BindingDataContract
 
 This property returns the the binding data contract the that the binding exposes. This is how the binding exposes binding parameters that can be used in binding expressions of other parameter attributes. A good example of this can be seen in [FileTriggerBinding](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Files/Bindings/FileTriggerBinding.cs). Consider the following job function:
