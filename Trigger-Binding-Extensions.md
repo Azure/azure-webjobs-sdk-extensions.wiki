@@ -31,5 +31,8 @@ This property returns the the binding data contract the that the binding exposes
             ...
         }
 
+The binding data contract will capture and include the "name" value from the "import\{name}" binding expression. That value will then be available to the bind process of other parameters, in this case both to the BlobAttribute as well as the "string name" parameter. At runtime the actual file name that caused the trigger to fire will be flowed to all these other bindings using this contract.
 
-* returning a **ParameterDescriptor** describing the trigger parameter. Among other things, the ParameterDescriptor is the mechanism used to integrate with the WebJobs SDK Dashboard - it can return **ParameterDisplayHints** which dictate how the parameter is shown in the Dashboard.
+### ToParameterDescriptor
+
+This method is responsible for returning a **ParameterDescriptor** describing the trigger parameter. Among other things, the ParameterDescriptor is the mechanism used to integrate with the WebJobs SDK Dashboard - it can return **ParameterDisplayHints** which dictate how the parameter is shown in the Dashboard.
