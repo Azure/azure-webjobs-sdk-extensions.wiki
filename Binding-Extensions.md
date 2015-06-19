@@ -1,3 +1,9 @@
 The core WebJobs SDK contains many bindings for Queues, Blobs, Tables, ServiceBus Queues, etc. However, there are many other potential sources of data for the SDK to bind to, and they can't all be baked into the core SDK. However, the SDK exposes an **extensibility model** that allows 3rd party extensions to be written. These extensions are integrated into the SDK binding pipeline in the same way the built in bindings are, meaning they enjoy the same level of support, Dashboard integration, etc.
 
-These pages are a short tutorial on how to write your own binding extensions. In addition, the binding extensions contained in this repository serve as code samples on how to write an extension. 
+There are two main types of binding extensions:
+* **Trigger Bindings** are bindings that monitor external event sources and cause a job function to be executed when they occur. An example is the QueueTriggerAttribute binding (e.g. `[QueueTrigger("myqueue")]`).
+* **Data Bindings** are bindings to an external storage system. An example is the TableAttribute binding (e.g. `[Table("mytable")]`) which allows a job function to read/write to an Azure Storage Table.
+
+In addition being able to author new custom binding types, existing bindings can also make themselves customizable. For example, the TableAttribute binding can be customized to allow it to bind to types other than the built in types supported. We'll cover examples of that in this wiki as well.
+
+In summary, these pages are a short tutorial on how to write your own binding extensions. In addition, the binding extensions contained in this repository serve as code samples on how to write an extension.
