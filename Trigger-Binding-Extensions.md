@@ -13,7 +13,7 @@ An **ITriggerBinding** instance is what is used by the runtime bind process to d
 
 ### BindAsync
 
-This method is responsible for binding to a parameter for a particular function invocation. This includes performing any conversions required from the runtime parameter value to the trigger value type (in the case of TimerTrigger, converting to a TimerInfo). For example, this conversion process is used when a function is replayed/run from the Dashboard - the input from the Dashboard will be a string, and that string needs to be converted to the correct type.
+This method is responsible for binding to a parameter for a particular function invocation. This includes performing any conversions required from the runtime parameter value to the trigger value type (in the case of TimerTrigger, converting to a TimerInfo). For example, this conversion process is used when a function is replayed/run from the Dashboard - the input from the Dashboard will be a string, and that string needs to be converted to the correct trigger value type.
 
 ### CreateListenerFactory
 
