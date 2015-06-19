@@ -1,0 +1,3 @@
+The core WebJobs SDK contains many bindings for Queues, Blobs, Tables, ServiceBus Queues, etc. However, there are many other potential sources of data for the SDK to bind to, and they can't all be baked into the core SDK. However, the SDK exposes an **extensibility model** that allows 3rd party extensions to be written. These extensions are integrated into the SDK binding pipeline in the same way the built in bindings are, meaning they enjoy the same level of support, Dashboard integration, etc.
+
+These pages are a tutorial on how to write your own binding extensions for the SDK.

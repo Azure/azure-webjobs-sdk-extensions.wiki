@@ -1,1 +1,0 @@
-The core WebJobs SDK contains many bindings for Queues, Blobs, Tables, ServiceBus Queues, etc. However, there are many other potential sources of data for the SDK to bind to, and they can't all be baked into the core SDK. However, the SDK exposes an **extensibility model** that allows 3rd party extensions to be written.
