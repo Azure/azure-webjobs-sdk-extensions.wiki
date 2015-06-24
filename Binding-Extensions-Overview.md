@@ -6,7 +6,9 @@ There are two main types of binding extensions:
 
 In addition being able to author new custom binding types, existing bindings can also make themselves customizable. For example, the TableAttribute binding can be customized to allow it to bind to types other than the built in types supported. We'll cover examples of that in this wiki as well (see [Binding Customization](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Binding-Customization)).
 
-In summary, these pages are a short tutorial on how to write your own binding extensions. The fully functional binding extensions contained in this repository serve as code samples on how to write an extension. Authoring an extension boils down to the following steps:
+In summary, these pages are a short tutorial on how to write your own binding extensions. The fully functional binding extensions contained in this repository serve as code samples on how to write an extension. This repo also contains a **template extension** [Sample.Extension](https://github.com/Azure/azure-webjobs-sdk-extensions/tree/master/src/Sample.Extension) that demonstrates the minimum amount of work necessary to get an extension up and running. **You can use this template as a starting point** by copying the files and modifying them for your domain. The ExtensionsSample driver app exercises Sample.Extension, so you can debug through it, etc.
+
+Authoring an extension boils down to the following steps:
 
 * Design the [declarative attribute model](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Binding-Attributes) for your binding(s)
 * Implement [extension registration](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Extension-Registration)
