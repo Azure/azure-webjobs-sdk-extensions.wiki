@@ -23,7 +23,7 @@ The runtime will pass the listener factory a **ITriggeredFunctionExecutor** inst
 
 ### BindingDataContract
 
-This property returns the the **binding data contract** the that the binding exposes. This is how the binding exposes binding parameters that can be used in binding expressions of other parameter attributes. A good example of this can be seen in [FileTriggerBinding](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Files/Bindings/FileTriggerBinding.cs). Consider the following job function:
+This property returns the the **binding data contract** the that the binding exposes. This is how the binding exposes binding parameters that can be used in binding expressions of other parameter attributes. A good example of this can be seen in [FileTriggerBinding](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Extensions/Files/Bindings/FileTriggerBinding.cs). Consider the following job function:
 
     public static void ImportFile(
         [FileTrigger(@"import\{name}", "*.dat", autoDelete: true)] FileStream file,
