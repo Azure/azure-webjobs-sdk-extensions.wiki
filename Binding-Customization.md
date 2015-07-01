@@ -12,4 +12,4 @@ The Sample.Extension project in this repo shows an example of this. In [SampleBi
         table.Delete(entity);
     }
 
-Any binding can follow this same approach to make themselves customizable. This custom binding extension is [registered here](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleJobHostConfigurationExtensions.cs#L45).
+Any binding can follow this same approach to make themselves customizable. This custom binding extension is [registered here](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleJobHostConfigurationExtensions.cs#L45). To load such extensions, a binding will query the extension registry for extensions, and call them as part of its bind process. You can see how TableAttributeBindingProvider does this in the core SDK [here](https://github.com/Azure/azure-webjobs-sdk/blob/master/src/Microsoft.Azure.WebJobs.Host/Tables/TableAttributeBindingProvider.cs).
