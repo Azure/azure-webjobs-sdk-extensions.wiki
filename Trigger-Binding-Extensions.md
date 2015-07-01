@@ -5,6 +5,7 @@ A **trigger binding** is a binding that listens for external events and causes a
 A factory pattern is used to create trigger bindings. An **ITriggerBindingProvider** is the factory and is used to create **ITriggerBinding** instances. Take a look at [SampleTriggerAttributeBindingProvider](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttributeBindingProvider.cs) as an example. It's **TryCreateAsync** method is called by the runtime for all job parameters, giving it a chance to return a binding. In general the implementation of **TryCreateAsync** will:
 
 * inspect the ParameterInfo to see if it has the specific binding attribute applied to it (in this case SampleTriggerAttribute)
+* determine whether the parameter Type is supported by the binding
 * if so, the provider constructs and returns an **ITriggerBinding** for the parameter
 
 ## Binding
