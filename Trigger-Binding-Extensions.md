@@ -2,9 +2,9 @@ A **trigger binding** is a binding that listens for external events and causes a
 
 ## Binding Provider
 
-A factory pattern is used to create trigger bindings. An **ITriggerBindingProvider** is the factory and is used to create **ITriggerBinding** instances. Take a look at [TimerTriggerAttributeBindingProvider](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Timers/Triggers/TimerTriggerAttributeBindingProvider.cs) as an example. It's **TryCreateAsync** method is called by the runtime for all job parameters, giving it a chance to return a binding. In general the implementation of **TryCreateAsync** will:
+A factory pattern is used to create trigger bindings. An **ITriggerBindingProvider** is the factory and is used to create **ITriggerBinding** instances. Take a look at [SampleTriggerAttributeBindingProvider](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttributeBindingProvider.cs) as an example. It's **TryCreateAsync** method is called by the runtime for all job parameters, giving it a chance to return a binding. In general the implementation of **TryCreateAsync** will:
 
-* inspect the ParameterInfo to see if it has the specific binding attribute applied to it (in this case TimerTriggerAttribute)
+* inspect the ParameterInfo to see if it has the specific binding attribute applied to it (in this case SampleTriggerAttribute)
 * if so, the provider constructs and returns an **ITriggerBinding** for the parameter
 
 ## Binding
@@ -13,13 +13,13 @@ An **ITriggerBinding** instance is what is used by the runtime bind process to d
 
 ### BindAsync
 
-This method is responsible for binding to a parameter for a particular function invocation. This includes performing any conversions required from the runtime parameter value to the trigger value type (in the case of TimerTrigger, converting to a TimerInfo). For example, this conversion process is used when a function is replayed/run from the Dashboard - the input from the Dashboard will be a string, and that string needs to be converted to the correct trigger value type.
+This method is responsible for binding to a parameter for a particular function invocation. This includes performing any conversions required from the runtime parameter value to the trigger value type (in the case of SampleTrigger, converting to a SampleTriggerValue). For example, this conversion process is used when a function is replayed/run from the Dashboard - the input from the Dashboard will be a string, and that string needs to be converted to the correct trigger value type.
 
 ### CreateListenerFactory
 
 The runtime will call this method to get the listener factory used to create listeners for the trigger event source.
 
-The runtime will pass the listener factory a **ITriggeredFunctionExecutor** instance, which is what the listener uses to call back into the runtime when an event is triggered. In the timer example, the executor is an **ITriggeredFunctionExecutor<TimerInfo>**. When the timer listener fires it calls back into the runtime with a TimerInfo value. The runtime will then flow that value back through **BindAsync** during the bind process when the function is invoked.
+The runtime will pass the listener factory a **ITriggeredFunctionExecutor** instance, which is what the listener uses to call back into the runtime when an event is triggered. When the listener fires it calls back into the runtime with a trigger value. The runtime will then flow that value back through **BindAsync** during the bind process when the function is invoked.
 
 ### BindingDataContract
 
