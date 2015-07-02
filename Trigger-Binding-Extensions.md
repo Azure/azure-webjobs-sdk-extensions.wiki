@@ -16,11 +16,9 @@ An **ITriggerBinding** instance is what is used by the runtime bind process to d
 
 This method is responsible for binding to a parameter for a particular function invocation. This includes performing any conversions required from the runtime parameter value to the trigger value type (in the case of SampleTrigger, converting to a SampleTriggerValue). For example, this conversion process is used when a function is replayed/run from the Dashboard - the input from the Dashboard will be a string, and that string needs to be converted to the correct trigger value type.
 
-### CreateListenerFactory
+### CreateListenerAsync
 
-The runtime will call this method to get the listener factory used to create listeners for the trigger event source.
-
-The runtime will pass the listener factory a **ITriggeredFunctionExecutor** instance, which is what the listener uses to call back into the runtime when an event is triggered. When the listener fires it calls back into the runtime with a trigger value. The runtime will then flow that value back through **BindAsync** during the bind process when the function is invoked.
+The runtime will call this method to create the listener for the trigger event source. A **ListenerFactoryContext** object is passed to the method. It contains a **ITriggeredFunctionExecutor** instance, which is what the listener uses to call back into the runtime when an event is triggered. When the listener fires it calls back into the runtime with a trigger value. The runtime will then flow that value back through **BindAsync** during the bind process when the function is invoked.
 
 ### BindingDataContract
 
