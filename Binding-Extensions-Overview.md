@@ -6,7 +6,15 @@ There are two main types of binding extensions:
 
 In addition to being able to author new custom binding types, existing bindings can also make themselves customizable. For example, the TableAttribute binding can be customized to allow it to bind to types other than the built in types supported. We'll cover examples of that in this wiki as well (see [Binding Customization](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/Binding-Customization)).
 
-In summary, these pages are a short tutorial on how to write your own binding extensions. The fully functional binding extensions contained in this repository serve as code samples on how to write an extension. This repo also includes a project [Sample.Extension](https://github.com/Azure/azure-webjobs-sdk-extensions/tree/master/src/Sample.Extension) containing **template extensions** that demonstrate the minimum scaffolding necessary to get binding extensions up and running. It is recommended that you **use these templates as a starting point** by copying them and modifying them for your domain. The ExtensionsSample driver app exercises the bindings in Sample.Extension, so you can debug through them, etc.
+In summary, these pages are a short tutorial on how to write your own binding extensions. The fully functional binding extensions contained in this repository serve as code samples on how to write an extension. This repo also includes a project [Sample.Extension](https://github.com/Azure/azure-webjobs-sdk-extensions/tree/master/src/Sample.Extension) containing **template extensions** that demonstrate the minimum scaffolding necessary to get binding extensions up and running. It is recommended that you **use these templates as a starting point** by copying them and modifying them for your domain. For example, if you want to write a new Foo trigger binding do the following:
+
+* Create a new class library to hold your extension(s) (e.g. WebJobs.Foo)
+* Reference the **Microsoft.Azure.WebJobs** and **Microsoft.Azure.WebJobs.Extensions** nuget packages from the [AppService myget feed](https://www.myget.org/feed/Packages/azure-appservice). For these to show up, you'll have to add this as a nuget feed to VS. You'll also need to choose "Include Prerelease" from the dropdown.
+* Create a console driver app to test your new extensions, having it reference WebJobs.Foo
+* Copy files [SampleTriggerAttribute.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttribute.cs), [SampleTriggerAttributeBindingProvider.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttributeBindingProvider.cs) and [SampleJobHostConfigurationExtensions.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleJobHostConfigurationExtensions.cs) renaming the files/types for your domain
+*  
+
+The ExtensionsSample driver app exercises the bindings in Sample.Extension, so you can debug through them, etc.
 
 Authoring an extension boils down to the following steps:
 
