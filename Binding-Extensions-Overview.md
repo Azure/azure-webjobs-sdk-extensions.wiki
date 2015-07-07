@@ -13,7 +13,7 @@ In summary, these pages are a short tutorial on how to write your own binding ex
 * Create a console driver app to test your new extensions, having it reference WebJobs.Foo, and also add nuget package Microsoft.Azure.WebJobs
 * Copy files [SampleTriggerAttribute.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttribute.cs), [SampleTriggerAttributeBindingProvider.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttributeBindingProvider.cs), [SampleJobHostConfigurationExtensions.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleJobHostConfigurationExtensions.cs) and [SampleConfiguration.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleConfiguration.cs) to your WebJobs.Foo class library package
 *  Modify the SampleJobHostConfigurationExtensions.cs file by removing binding types that you didn't copy over (you'll get compilation errors)
-* Finally, new up a JobHost that uses your binding extension (see [Program.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/ExtensionsSample/Program.cs) for an example). You'll only need the following lines:
+* Add the following lines to Program.cs:
 
     JobHostConfiguration config = new JobHostConfiguration();
     config.UseSample();
