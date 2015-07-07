@@ -13,8 +13,8 @@ In summary, these pages are a short tutorial on how to write your own binding ex
 * Copy files [SampleTriggerAttribute.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttribute.cs), [SampleTriggerAttributeBindingProvider.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttributeBindingProvider.cs) and [SampleJobHostConfigurationExtensions.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleJobHostConfigurationExtensions.cs) to your WebJobs.Foo class library project
 * Modify the SampleJobHostConfigurationExtensions.cs file by removing binding types that you didn't copy over (you'll get compilation errors)
 * Add a console driver app to the solution to test your new extensions, having it reference WebJobs.Foo, and also add a nuget package reference to Microsoft.Azure.WebJobs (the same version that is referenced by WebJobs.Foo)
-* In Program.cs, new up a JobHost and start it, ensuring that you call config.UseSample(). See [Program.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/ExtensionsSample/Program.cs) for an example
-* Add a new class Functions.cs to the driver project, make it public, and add a job function using the SampleTrigger attribute. See [SampleSamples.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/ExtensionsSample/SampleSamples.cs) for an example.
+* In Program.cs, new up a JobHost and start it, ensuring that you call config.UseSample(). See [Program.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/ExtensionsSample/Program.cs) for an example.
+* Add a new class Functions.cs to the driver project, make it public static, and add a job function using the SampleTrigger attribute. See [SampleSamples.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/ExtensionsSample/SampleSamples.cs) for an example.
 * Finally, set a breakpoint in the job function, set the Driver project as the startup project and debug
 * Your job function will get hit every 5 seconds!
 
