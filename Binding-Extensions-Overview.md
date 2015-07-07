@@ -11,23 +11,11 @@ In summary, these pages are a short tutorial on how to write your own binding ex
 * Create a new class library to hold your extension(s) (e.g. WebJobs.Foo)
 * Reference the **Microsoft.Azure.WebJobs.Extensions** nuget package from the [AppService myget feed](https://www.myget.org/feed/Packages/azure-appservice). For this to show up, you'll have to add https://www.myget.org/F/azure-appservice/api/v2 as package source in VS. You'll also need to choose "Include Prerelease" from the dropdown.
 * Create a console driver app to test your new extensions, having it reference WebJobs.Foo, and also add nuget package Microsoft.Azure.WebJobs
-* Copy files [SampleTriggerAttribute.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttribute.cs), [SampleTriggerAttributeBindingProvider.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttributeBindingProvider.cs), [SampleJobHostConfigurationExtensions.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleJobHostConfigurationExtensions.cs) and [SampleConfiguration.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleConfiguration.cs) to your WebJobs.Foo class library package
+* Copy files [SampleTriggerAttribute.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttribute.cs), [SampleTriggerAttributeBindingProvider.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleTriggerAttributeBindingProvider.cs) and [SampleJobHostConfigurationExtensions.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/Sample.Extension/SampleJobHostConfigurationExtensions.cs) to your WebJobs.Foo class library package
 *  Modify the SampleJobHostConfigurationExtensions.cs file by removing binding types that you didn't copy over (you'll get compilation errors)
-* Add the following lines to Program.cs:
-
-    JobHostConfiguration config = new JobHostConfiguration();
-    config.UseSample();
-    JobHost host = new JobHost(config);
-    host.RunAndBlock();
-
-* Add a new class Functions.cs to the driver project, make it public, and add the following job function:
-
-    public static void SampleTrigger([SampleTrigger(@"sample\path")] SampleTriggerValue value)
-    {
-        Console.WriteLine("Sample trigger job called!");
-    }
-
-* Set a breakpoint in the job function, set the Driver project as the startup project and debug
+* In Program.cs, new up a JobHost and start it, ensuring that you call config.UseSample(). See [Program.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/ExtensionsSample/Program.cs) for an example
+* Add a new class Functions.cs to the driver project, make it public, and add a job function using the SampleTrigger attribute. See [SampleSamples.cs](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/ExtensionsSample/SampleSamples.cs) for an example.
+* Finally, set a breakpoint in the job function, set the Driver project as the startup project and debug
 * Your job function will get hit every few seconds!
 
 The ExtensionsSample driver app exercises the bindings in Sample.Extension, so you can debug through them, etc.
