@@ -1,11 +1,13 @@
 The WebJobs SDK uses an declarative model for describing job function bindings. Consider the following job function:
 
+```csharp
     public static void ProcessOrders(
         [QueueTrigger("order")] Order order, 
         [Blob("orders/{OrderId}")] out string orderBlob)
     {
         ...
     }
+```
 
 This function uses the QueueTrigger and Blob bindings, to trigger when a new message arrives in the order queue, and binds to an output blob container to archive the order.
 
