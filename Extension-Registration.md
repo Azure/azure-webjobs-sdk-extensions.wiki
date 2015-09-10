@@ -2,11 +2,12 @@ Binding extensions register themselves with the **JobHostConfiguration** by gett
 
 Let's look at the TimerTrigger extension in this repository as an example to hopefully clarify things. This extension can be used by applications by pulling in the Extensions nuget package and adding a single line to their job host startup code:
 
-
+```csharp
     JobHostConfiguration config = new JobHostConfiguration();
     config.UseTimers();
     JobHost host = new JobHost(config);
     host.RunAndBlock();
+```
 
 Binding extensions register themselves using an extension method pattern. **UseTimers** is an extension method on JobHostConfiguration. You can see the implementation of that method [here in the source](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions/Extensions/Timers/Config/TimerJobHostConfigurationExtensions.cs). As described above, this method registers an **IExtensionConfigProvider** instance for the timers extension (**TimersExtensionConfig**).
 
