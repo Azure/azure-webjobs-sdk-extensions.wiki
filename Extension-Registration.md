@@ -2,6 +2,7 @@ Binding extensions register themselves with the **JobHostConfiguration** by gett
 
 Let's look at the TimerTrigger extension in this repository as an example to hopefully clarify things. This extension can be used by applications by pulling in the Extensions nuget package and adding a single line to their job host startup code:
 
+
     JobHostConfiguration config = new JobHostConfiguration();
     config.UseTimers();
     JobHost host = new JobHost(config);
