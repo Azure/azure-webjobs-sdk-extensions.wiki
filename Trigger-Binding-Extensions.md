@@ -37,6 +37,8 @@ The **binding data contract** will capture and include the "name" parameter from
 
 The counterpart to the binding contract is the **binding data** which is is produced during BindAsync according to the contract and returned via the **ITriggerData** returned from BindAsync. The binding data is a **Dictionary<string, object>** of values corresponding to the binding contract, and is what the runtime uses to get binding values. The binding data from the various parameters of a function are accumulated and made available to all other bindings.
 
+Another good example is the POCO Type binding support of the [WebHooks trigger binding](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/WebJobs.Extensions.WebHooks/Bindings/WebHookTriggerBinding.cs). This binding demonstrates how to use `BindingDataProvider` to handle binding contract operations. If you are creating a trigger binding that needs to bind to general user POCO Types, you can follow this example.
+
 ### ToParameterDescriptor
 
 This method is responsible for returning a **ParameterDescriptor** describing the trigger parameter. Among other things, the ParameterDescriptor is the mechanism used to integrate with the WebJobs SDK Dashboard - it can return **ParameterDisplayHints** which dictate how the parameter is shown in the Dashboard.
