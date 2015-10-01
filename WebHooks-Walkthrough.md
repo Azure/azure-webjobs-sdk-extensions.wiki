@@ -38,7 +38,7 @@ That's it. Now start up your project in debug mode, setting a breakpoint in the 
 }
 ```
 
-Your function should be invoked. Now that you've tested this locally, you can deploy to Azure and actually hook GitHub up to your function. Note that when you deploy this to Azure, the SDK will automatically ensure that a valid port is used.
+Your function should be invoked. Now that you've tested this locally, you can **deploy to Azure** and actually hook GitHub up to your function. Note that when you deploy this to Azure, the SDK will automatically ensure that a valid port is used.
 
 To hook this up to GitHub:
 
