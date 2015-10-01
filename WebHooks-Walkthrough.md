@@ -1,6 +1,6 @@
 By using the **Microsoft.Azure.WebJobs.Extensions.WebHooks** prerelease package, you can write job functions that will be triggered by WebHook HTTP requests. Since this functionality is still prerelease, it is recommended that you install the latest builds from our [myget.org Nightlies Nuget feed](https://github.com/Azure/azure-webjobs-sdk/wiki/%22Nightly%22-Builds).
 
-Once you've pulled the WebHooks extension package into your project, add a call to "UseWebHooks" to load the extension:
+Once you've pulled the WebHooks extension package into your project, modify your startup code to call "UseWebHooks" to load the extension:
 
 ```csharp
 var config = new JobHostConfiguration();
