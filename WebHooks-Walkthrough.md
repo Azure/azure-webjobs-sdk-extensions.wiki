@@ -160,7 +160,7 @@ JObject input = new JObject {
 var method = typeof(Functions).GetMethod("BlobIt");
 host.Call(method, new { input = input.ToString() });
 ```
-To do the same thing via an **HTTP request***, simply make a POST request using the WebHook URL format (e.g. to route **functions/blobit**, with the JSON body of the request fulfilling the input requirements of the function, e.g.
+To do the same thing via an **HTTP request**, simply make a POST request using the WebHook URL format (e.g. to route **functions/blobit**, with the JSON body of the request fulfilling the input requirements of the function, e.g.
 
 ```javascript
 { 
