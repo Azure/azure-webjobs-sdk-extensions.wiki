@@ -1,3 +1,4 @@
+### Overview
 By using the **Microsoft.Azure.WebJobs.Extensions.WebHooks** prerelease package, you can write job functions that will be triggered by WebHook HTTP requests. Please see the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for an overview of the WebHooks support. This page will walk you step by step through setting up a WebHook triggered WebJob. Since this functionality is still prerelease, it is recommended that you install the latest builds from our [myget.org Nightlies Nuget feed](https://github.com/Azure/azure-webjobs-sdk/wiki/%22Nightly%22-Builds).
 
 Once you've pulled the WebHooks extension package into your project, modify your startup code to call "UseWebHooks" to load the extension:
@@ -11,7 +12,9 @@ config.UseWebHooks();
 var host = new JobHost(config);
 host.RunAndBlock();
 ```
-Now, we'll write a WebHook function that we'll configure to work with GitHub. Add the following function to your project:
+
+### GitHub WebHook
+Let's write a WebHook function that we'll configure to work with GitHub. Add the following function to your project:
 
 ```csharp
 public class GitHub
@@ -76,4 +79,14 @@ Finally, add the app setting that specifies the shared secret that will be used 
 
 Plug this same secret value into your GitHub WebHook (in the GitHub WebHooks UI). GitHub will now use this secret to compute a hash of your request bodies, and will send that hash along via authentication headers. The **GitHubWebHookReceiver** we registered above will validate those headers before invoking your function. **Note**: that when running locally, to invoke your function on localhost, you'll need to specify these same headers. You can grab them from the GitHub WebHooks history of invocations for your WebHook, and add them to PostMan to issue your own local requests.
 
-That's just one example. Now that you know the basics, you can wire up your WebJobs to services like [IFTTT](http://ifttt.com). For example, in IFTTT you can use the [Maker Channel](https://ifttt.com/maker) to invoke your jobs, using the same URL format.
+### IFTTT ("If This Then That") WebHook
+In addition to being able to wire your WebHobs up directly to various providers, you can also use services like [IFTTT](http://ifttt.com). IFTTT supports a **huge** number of event sources that you can trigger on. As an example, we'll walk through creating a WebJob that will be triggered by IFTTT whenever you bookmark an article online using [Pocket](http://getpocket.com/).
+
+1. First, create an [IFTTT](http://ifttt.com) account (they have a free mode), and also a free [Pocket](http://getpocket.com/) account
+2. Next, go to "My Recipes" in IFTTT, and click "Create Recipe"
+3. Choose **"Pocket"** as the "This" trigger channel, select the "Any new item" event and create the trigger
+4. Now configure the "That" action by choosing the **"Maker"** channel
+5. Select "Make web request" as the action
+6. Enter in the WebJobs WebHook URL (as you learned above), with the route
+
+For example, in IFTTT you can use the [Maker Channel](https://ifttt.com/maker) to invoke your jobs, using the same URL format.
