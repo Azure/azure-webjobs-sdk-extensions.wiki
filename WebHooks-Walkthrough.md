@@ -44,4 +44,4 @@ To hook this up to GitHub:
 
 1. go to a repository you own and go into the WebHooks configuration section of your repo (e.g. http://github.com/<your repo>/settings/hooks)
 2. add a new WebHook
-3. set the URL to https://${uid}:{pwd}@{yoursite}.scm.azurewebsites.net/api/continuouswebjobs/{jobname}/passthrough/github/issues. See the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for details instructions on constructing this link.
+3. set the URL to **https://${uid}:{pwd}@{yoursite}.scm.azurewebsites.net/api/continuouswebjobs/{jobname}/passthrough/github/issues**. See the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for details instructions on constructing this link.
