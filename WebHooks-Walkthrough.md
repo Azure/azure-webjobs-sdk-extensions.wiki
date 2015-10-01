@@ -82,14 +82,15 @@ Plug this same secret value into your GitHub WebHook (in the GitHub WebHooks UI)
 ### IFTTT WebHook ("If This Then That")
 In addition to being able to wire your WebHobs up directly to various providers, you can also use services like [IFTTT](http://ifttt.com). IFTTT supports a **huge** number of event sources that you can trigger on. As an example, we'll walk through creating a WebJob that will be triggered by IFTTT whenever you bookmark an article online using [Pocket](http://getpocket.com/).
 
-1. First, create an [IFTTT](http://ifttt.com) account (they have a free mode), and also a free [Pocket](http://getpocket.com/) account
-2. Next, go to "My Recipes" in IFTTT, and click "Create Recipe"
-3. Choose **"Pocket"** as the "This" trigger channel, select the "Any new item" event and create the trigger
-4. Now configure the "That" action by choosing the **"Maker"** channel
-5. Select "Make web request" as the action
-6. Enter in the WebJobs WebHook URL (as you learned above), and have the job route end in something like **"pocket/newarticle"**. We'll create the corresponding WebJob soon.
-7. Finish the request properties by choosing Method: POST and Content-Type=application/json.
-8. In the Body editor, create a valid JSON document using the builder. Example below. 
+1. First, create an [IFTTT](http://ifttt.com) account (they have a free mode), and also a free [Pocket](http://getpocket.com/) account.
+2. You'll also want to install the Pocket browser extension. If you're using Chrome, here's an [install link](https://chrome.google.com/webstore/detail/save-to-pocket/niloccemoadcdkdjlinkgdfekeahmflj).
+3. Next, go to "My Recipes" in IFTTT, and click "Create Recipe"
+4. Choose **"Pocket"** as the "This" trigger channel, select the "Any new item" event and create the trigger
+5. Now configure the "That" action by choosing the **"Maker"** channel
+6. Select "Make web request" as the action
+7. Enter in the WebJobs WebHook URL (as you learned above), and have the job route end in something like **"pocket/newarticle"**. We'll create the corresponding WebJob soon.
+8. Finish the request properties by choosing Method: POST and Content-Type=application/json.
+9. In the Body editor, create a valid JSON document using the builder. Example below. 
 
 ```javascript
 { 
