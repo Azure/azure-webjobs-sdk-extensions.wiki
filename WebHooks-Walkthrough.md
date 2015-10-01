@@ -21,7 +21,7 @@ public class GitHub
     {
         dynamic issueEvent = JObject.Parse(body);
 
-        trace.Info(string.Format("GitHub Issues WebHook invoked - Issue: '{0}', Action: '{1}', ",
+        trace.Info(string.Format("GitHub WebHook invoked! ('{0}', '{1}')",
             issueEvent.issue.title, issueEvent.action));
     }
 }
