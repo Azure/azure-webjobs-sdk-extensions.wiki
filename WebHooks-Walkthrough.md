@@ -42,7 +42,7 @@ Your function should be invoked. Now that you've tested this locally, you can de
 
 To hook this up to GitHub:
 
-1. go to a repository you own and go into the WebHooks configuration section of your repo (e.g. http://github.com<your repo>/settings/hooks)
+1. go to a repository you own and go into the WebHooks configuration section of your repo (e.g. navigate to "settings/hooks")
 2. add a new WebHook
 3. set the URL to **https://${uid}:{pwd}@{yoursite}.scm.azurewebsites.net/api/continuouswebjobs/{jobname}/passthrough/github/issues**. See the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for details instructions on constructing this link.
 4. leave the secret blank for now (well set that later in this walkthrough)
@@ -50,4 +50,4 @@ To hook this up to GitHub:
 6. select "issues" and "issue comments"
 7. save the WebHook
 
-At this point, assuming your WebJob is up and running, whenever you add new issues/comments in your repo, your job function will be invoked!
+At this point, assuming your WebJob is up and running, whenever you add new issues/comments in your repo, your job function will be invoked! You can verify the invocations by going to the Dashboard (e.g. https://{yoursite}.scm.azurewebsites.net/azurejobs/#/functions).
