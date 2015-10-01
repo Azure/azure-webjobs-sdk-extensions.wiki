@@ -87,7 +87,7 @@ In addition to being able to wire your WebHobs up directly to various providers,
 3. Choose **"Pocket"** as the "This" trigger channel, select the "Any new item" event and create the trigger
 4. Now configure the "That" action by choosing the **"Maker"** channel
 5. Select "Make web request" as the action
-6. Enter in the WebJobs WebHook URL (as you learned above), and have the route end in something like "pocket/article". We'll create the corresponding WebJob soon.
+6. Enter in the WebJobs WebHook URL (as you learned above), and have the route end in something like "pocket/newarticle". We'll create the corresponding WebJob soon.
 7. Finish the request properties by choosing Method: POST and Content-Type=application/json.
 8. In the Body editor, create a valid JSON document using the builder. Example below. 
 
@@ -99,14 +99,15 @@ In addition to being able to wire your WebHobs up directly to various providers,
 }
 ```
 
-Now that we have IFTTT configured, we need to create the WebJob. Add a job function like the following to your project:
+Now that we have IFTTT configured, we need to create the WebJob. Add a job function like the following to your project (binding to a custom POCO type):
 
 ```csharp
 public class Pocket
 {
-    public static void NewArticle([WebHookTrigger] Article article)
+    public static void NewArticle(
+        [WebHookTrigger] Article article, TraceWriter trace)
     {
-        // Process the Article
+        trace.Info(string.Format("New Article added! ('{0}')", article.Title));
     }
 }
 
@@ -117,3 +118,5 @@ public class Article
     public string Excerpt { get; set; }
 }
 ```
+
+Build and deploy your project. We'll attach a remote debugger to see the function run.
