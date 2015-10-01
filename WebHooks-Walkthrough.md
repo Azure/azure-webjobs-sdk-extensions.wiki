@@ -171,4 +171,4 @@ To do the same thing via an **HTTP request**, simply make a POST request using t
 }
 ```
 
-Any job function that you can invoke locally via the JobHost.CallAsync APIs you can invoke in this manner remotely.
+Any job function that you can invoke locally via the JobHost.CallAsync APIs you can invoke in this manner remotely, including normal QueueTrigger jobs, etc.
