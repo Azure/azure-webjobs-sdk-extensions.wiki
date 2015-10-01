@@ -133,3 +133,39 @@ You can test your function locally by running your job and making a **POST** req
 After you've deployed your new job to Azure, open your browser of choice where you've installed the Pocket extension, and browse to a page and bookmark using Pocket (click the little Pocket chevron button). In free mode, IFTTT will only poll pocket once every 15 minutes, so to get the trigger to happen now, click the **"Check Now"** button on your recipe. You should see your job invocation in the WebJobs Dashboard in a couple seconds :)
 
 You now know all you need to hook your WebJobs up to the any of the **200+** trigger channels IFTTT supports. The possibilities are endless!
+
+### REST Invocation
+In addition to being able to trigger functions that you have explicitly annotated with the **WebHookTriggerAttribute**, you can also use HTTP requests to invoke other non WebHook attributed job functions. This might be useful in automation scenarios for example. Think of this as a remote way to invoke a job as you would imperatively using the **JobHost.CallAsync** APIs. For example, say you have the following job function:
+
+```csharp
+public class Functions
+{
+    [NoAutomaticTrigger]
+    public static void BlobIt(string input, IBinder binder)
+    {
+        dynamic d = JObject.Parse(input);
+
+        string blobPath = string.Format("test/{0}", d.id);
+        TextWriter writer = binder.Bind<TextWriter>(new BlobAttribute(blobPath));
+        writer.WriteLine(d.data);
+    }
+}
+```
+You can invoke this job imperatively using JobHost like so:
+```csharp
+JObject input = new JObject {
+    { "id", "1234" },
+    { "data", "Test Data" }
+};
+host.Call(typeof(Functions).GetMethod("BlobIt"), new { input = input.ToString() });
+```
+To do the same thing via an **HTTP request***, simply make a POST request using the WebHook URL format (e.g. to route **functions/blobit**, with the JSON body of the request fulfilling the input requirements of the function, e.g.
+
+```javascript
+{ 
+  "input": {
+    "id": "1234",
+    "data": "Test Data"
+    }
+}
+```
