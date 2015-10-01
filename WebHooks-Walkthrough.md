@@ -75,3 +75,5 @@ Finally, add the app setting that specifies the shared secret that will be used 
 ```
 
 Plug this same secret value into your GitHub WebHook (in the GitHub WebHooks UI). GitHub will now use this secret to compute a hash of your request bodies, and will send that hash along via authentication headers. The **GitHubWebHookReceiver** we registered above will validate those headers before invoking your function. **Note**: that when running locally, to invoke your function on localhost, you'll need to specify these same headers. You can grab them from the GitHub WebHooks history of invocations for your WebHook, and add them to PostMan to issue your own local requests.
+
+That's just one example. Now that you know the basics, you can wire up your WebJobs to services like [IFTTT](http://ifttt.com). For example, in IFTTT you can use the [Maker Channel](https://ifttt.com/maker) to invoke your jobs, using the same URL format.
