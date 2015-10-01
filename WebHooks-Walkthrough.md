@@ -131,3 +131,5 @@ You can test your function locally by running your job and making a **POST** req
 ```
 
 After you've deployed your new job to Azure, open your browser of choice where you've installed the Pocket extension, and browse to a page and bookmark using Pocket (click the little Pocket chevron button). In free mode, IFTTT will only poll pocket once every 15 minutes, so to get the trigger to happen now, click the **"Check Now"** button on your recipe. You should see your job invocation in the WebJobs Dashboard in a couple seconds :)
+
+You now know all you need to hook your WebJobs up to the any of the **200+** trigger channels IFTTT supports. The possibilities are endless!
