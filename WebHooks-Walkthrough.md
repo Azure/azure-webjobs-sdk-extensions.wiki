@@ -1,4 +1,4 @@
-By using the **Microsoft.Azure.WebJobs.Extensions.WebHooks** prerelease package, you can write job functions that will be triggered by WebHook HTTP requests. Please see the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for an overview. Since this functionality is still prerelease, it is recommended that you install the latest builds from our [myget.org Nightlies Nuget feed](https://github.com/Azure/azure-webjobs-sdk/wiki/%22Nightly%22-Builds).
+By using the **Microsoft.Azure.WebJobs.Extensions.WebHooks** prerelease package, you can write job functions that will be triggered by WebHook HTTP requests. Please see the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for an overview of the WebHooks support. This page will walk you step by step through setting up a WebHook triggered WebJob. Since this functionality is still prerelease, it is recommended that you install the latest builds from our [myget.org Nightlies Nuget feed](https://github.com/Azure/azure-webjobs-sdk/wiki/%22Nightly%22-Builds).
 
 Once you've pulled the WebHooks extension package into your project, modify your startup code to call "UseWebHooks" to load the extension:
 
@@ -11,7 +11,6 @@ config.UseWebHooks();
 var host = new JobHost(config);
 host.RunAndBlock();
 ```
-
 Now, we'll write a WebHook function that we'll configure to work with GitHub. Add the following function to your project:
 
 ```csharp
