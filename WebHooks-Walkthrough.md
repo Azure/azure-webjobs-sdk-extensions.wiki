@@ -79,7 +79,7 @@ Finally, add the app setting that specifies the shared secret that will be used 
 
 Plug this same secret value into your GitHub WebHook (in the GitHub WebHooks UI). GitHub will now use this secret to compute a hash of your request bodies, and will send that hash along via authentication headers. The **GitHubWebHookReceiver** we registered above will validate those headers before invoking your function. **Note**: that when running locally, to invoke your function on localhost, you'll need to specify these same headers. You can grab them from the GitHub WebHooks history of invocations for your WebHook, and add them to PostMan to issue your own local requests.
 
-### IFTTT ("If This Then That") WebHook
+### IFTTT WebHook ("If This Then That")
 In addition to being able to wire your WebHobs up directly to various providers, you can also use services like [IFTTT](http://ifttt.com). IFTTT supports a **huge** number of event sources that you can trigger on. As an example, we'll walk through creating a WebJob that will be triggered by IFTTT whenever you bookmark an article online using [Pocket](http://getpocket.com/).
 
 1. First, create an [IFTTT](http://ifttt.com) account (they have a free mode), and also a free [Pocket](http://getpocket.com/) account
@@ -87,6 +87,33 @@ In addition to being able to wire your WebHobs up directly to various providers,
 3. Choose **"Pocket"** as the "This" trigger channel, select the "Any new item" event and create the trigger
 4. Now configure the "That" action by choosing the **"Maker"** channel
 5. Select "Make web request" as the action
-6. Enter in the WebJobs WebHook URL (as you learned above), with the route
+6. Enter in the WebJobs WebHook URL (as you learned above), and have the route end in something like "pocket/article". We'll create the corresponding WebJob soon.
+7. Finish the request properties by choosing Method: POST and Content-Type=application/json.
+8. In the Body editor, create a valid JSON document using the builder. Example below. 
 
-For example, in IFTTT you can use the [Maker Channel](https://ifttt.com/maker) to invoke your jobs, using the same URL format.
+```javascript
+{ 
+  "Title": "{{Title}}",
+  "Url": "{{Url}}",
+  "Excerpt": "{{Excerpt}}" 
+}
+```
+
+Now that we have IFTTT configured, we need to create the WebJob. Add a job function like the following to your project:
+
+```csharp
+public class Pocket
+{
+    public static void NewArticle([WebHookTrigger] Article article)
+    {
+        // Process the Article
+    }
+}
+
+public class Article
+{
+    public string Title { get; set; }
+    public string Url { get; set; }
+    public string Excerpt { get; set; }
+}
+```
