@@ -27,4 +27,16 @@ public class GitHub
 }
 ```
 
-That's it. Now start up your project in debug mode, setting a breakpoint in the function. 
+That's it. Now start up your project in debug mode, setting a breakpoint in the function. On startup, in the console output you'll see the JobHost is listening on localhost port 65000. Now use [PostMan](http://www.getpostman.com) to send a POST request to **http://localhost:65000/github/issues** to trigger the job using the following body:
+
+```javascript
+{ 
+  "action": "created",
+  "issue": {
+    "title": "Test comment"
+  }
+}
+```
+
+Your function should be invoked.
+
