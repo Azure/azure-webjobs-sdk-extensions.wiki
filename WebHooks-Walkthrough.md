@@ -38,5 +38,5 @@ That's it. Now start up your project in debug mode, setting a breakpoint in the 
 }
 ```
 
-Your function should be invoked.
+Your function should be invoked. When you deploy this to Azure, the SDK will automatically ensure that a valid port is used.
 
