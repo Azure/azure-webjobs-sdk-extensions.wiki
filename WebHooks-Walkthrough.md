@@ -52,7 +52,7 @@ To hook this up to GitHub:
 
 At this point, assuming your WebJob is up and running, whenever you add new issues/comments in your repo, your job function will be invoked! You can verify the invocations by going to the Dashboard (e.g. https://{yoursite}.scm.azurewebsites.net/azurejobs/#/functions).
 
-At this point, the WebHook is only using basic auth for request authentication. Let's set our WebHook function up to use the [ASP.NET WebHooks SDK](http://blogs.msdn.com/b/webdev/archive/2015/09/04/introducing-microsoft-asp-net-webhooks-preview.aspx) to do authentication. First, pull in the **Microsoft.AspNet.WebHooks.Receivers.GitHub** nuget package. Then modify your startup code to use the **GitHubWebHookReceiver**:
+At this point, the WebHook is only using basic auth for request authentication. Let's set our WebHook function up to use the [ASP.NET WebHooks SDK](http://blogs.msdn.com/b/webdev/archive/2015/09/04/introducing-microsoft-asp-net-webhooks-preview.aspx) to do authentication. First, pull in the **Microsoft.AspNet.WebHooks.Receivers.GitHub** prerelease nuget package. Then modify your startup code to use the **GitHubWebHookReceiver**:
 
 ```csharp
 var config = new JobHostConfiguration();
