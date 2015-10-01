@@ -68,8 +68,10 @@ host.RunAndBlock();
 
 Finally, add the app setting that specifies the shared secret that will be used for authentication (you should form your own secret value):
 
+```xml
   <appSettings>
     <add key="MS_WebHookReceiverSecret_GitHub" value="Issues=15434a869b654389e89b8351e" />
   </appSettings>
+```
 
-Plug this same secret value into your GitHub WebHook (in the GitHub WebHooks UI). GitHub will now use this secret to compute a hash of your request bodies, and will send that hash along via authentication headers. The **GitHubWebHookReceiver** we registered above will validate those headers before invoking your function.
+Plug this same secret value into your GitHub WebHook (in the GitHub WebHooks UI). GitHub will now use this secret to compute a hash of your request bodies, and will send that hash along via authentication headers. The **GitHubWebHookReceiver** we registered above will validate those headers before invoking your function. Note that when running locally, to invoke your function on localhost, you'll need to specify these same headers. You can grab them from the GitHub WebHooks history of invocations for your WebHook, and add them to PostMan to issue your own local requests.
