@@ -44,10 +44,32 @@ To hook this up to GitHub:
 
 1. go to a repository you own and go into the WebHooks configuration section of your repo (e.g. navigate to "settings/hooks")
 2. add a new WebHook
-3. set the URL to **https://${uid}:{pwd}@{yoursite}.scm.azurewebsites.net/api/continuouswebjobs/{jobname}/passthrough/github/issues**. See the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for details instructions on constructing this link.
+3. set the URL to **https://${uid}:{pwd}@{yoursite}.scm.azurewebsites.net/api/continuouswebjobs/{jobname}/passthrough/github/issues**. See the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for details instructions on constructing this link
 4. leave the secret blank for now (well set that later in this walkthrough)
 5. select the "Let me select individual events" radio button
 6. select "issues" and "issue comments"
 7. save the WebHook
 
 At this point, assuming your WebJob is up and running, whenever you add new issues/comments in your repo, your job function will be invoked! You can verify the invocations by going to the Dashboard (e.g. https://{yoursite}.scm.azurewebsites.net/azurejobs/#/functions).
+
+At this point, the WebHook is only using basic auth for request authentication. Let's set our WebHook function up to use the [ASP.NET WebHooks SDK](http://blogs.msdn.com/b/webdev/archive/2015/09/04/introducing-microsoft-asp-net-webhooks-preview.aspx) to do authentication. First, pull in the **Microsoft.AspNet.WebHooks.Receivers.GitHub** nuget package. Then modify your startup code to use the **GitHubWebHookReceiver**:
+
+```csharp
+var config = new JobHostConfiguration();
+config.Tracing.ConsoleLevel = TraceLevel.Verbose;
+
+var webHooksConfig = new WebHooksConfiguration();
+webHooksConfig.UseReceiver<GitHubWebHookReceiver>();
+config.UseWebHooks(webHooksConfig);
+
+var host = new JobHost(config);
+host.RunAndBlock();
+```
+
+Finally, add the app setting that specifies the shared secret that will be used for authentication (you should form your own secret value):
+
+  <appSettings>
+    <add key="MS_WebHookReceiverSecret_GitHub" value="Issues=15434a869b654389e89b8351e" />
+  </appSettings>
+
+Plug this same secret value into your GitHub WebHook (in the GitHub WebHooks UI). GitHub will now use this secret to compute a hash of your request bodies, and will send that hash along via authentication headers. The **GitHubWebHookReceiver** we registered above will validate those headers before invoking your function.
