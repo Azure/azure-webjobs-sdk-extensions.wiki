@@ -135,7 +135,7 @@ After you've deployed your new job to Azure, open your browser of choice where y
 You now know all you need to hook your WebJobs up to the any of the **200+** trigger channels IFTTT supports. The possibilities are endless!
 
 ### General HTTP WebJob Invocation
-In addition to being able to trigger functions that you have explicitly annotated with the **WebHookTriggerAttribute**, you can also use HTTP requests to invoke other non WebHook attributed job functions. If a request comes in that doesn't map to a WebHook function, if the route matches any functions based on the {ClassName}/{MethodName} route convention, that function will be invoked. This might be useful in automation scenarios for example. Think of this as a remote way to invoke a job as you would imperatively using the **JobHost.CallAsync** APIs. For example, say you have the following job function that accepts some input and write a new Blob:
+In addition to being able to trigger functions that you have explicitly annotated with the **WebHookTriggerAttribute**, you can also use HTTP requests to invoke other non WebHook attributed job functions. If a request comes in that doesn't map to a WebHook function but the route matches another function based on the {ClassName}/{MethodName} route convention, that function will be invoked. This might be useful in automation scenarios for example. Think of this as a remote way to invoke a job as you would imperatively using the **JobHost.CallAsync** APIs. For example, say you have the following job function that accepts some input and writes a new Blob:
 
 ```csharp
 public class Functions
