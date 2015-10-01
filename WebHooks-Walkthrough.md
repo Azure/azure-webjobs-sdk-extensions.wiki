@@ -70,7 +70,8 @@ Finally, add the app setting that specifies the shared secret that will be used 
 
 ```xml
   <appSettings>
-    <add key="MS_WebHookReceiverSecret_GitHub" value="Issues=15434a869b654389e89b8351e" />
+    <add key="MS_WebHookReceiverSecret_GitHub" 
+         value="Issues=15434a869b654389e89b8351e" />
   </appSettings>
 ```
 
