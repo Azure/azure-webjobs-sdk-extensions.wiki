@@ -87,7 +87,7 @@ In addition to being able to wire your WebHobs up directly to various providers,
 3. Choose **"Pocket"** as the "This" trigger channel, select the "Any new item" event and create the trigger
 4. Now configure the "That" action by choosing the **"Maker"** channel
 5. Select "Make web request" as the action
-6. Enter in the WebJobs WebHook URL (as you learned above), and have the route end in something like "pocket/newarticle". We'll create the corresponding WebJob soon.
+6. Enter in the WebJobs WebHook URL (as you learned above), and have the job route end in something like **"pocket/newarticle"**. We'll create the corresponding WebJob soon.
 7. Finish the request properties by choosing Method: POST and Content-Type=application/json.
 8. In the Body editor, create a valid JSON document using the builder. Example below. 
 
@@ -129,4 +129,4 @@ You can test your function locally by running your job and making a **POST** req
 }
 ```
 
-Now deploy your job to Azure.
+Now deploy your job to Azure. Now open your browser of choice where you've installed the Pocket extension, and browse to a page and bookmark using Pocket. In free mode, IFTTT will only poll pocket once every 15 minutes, so to get the trigger to happen now, click the **"Check Now"** button on your recipe. You should see your job invocation in the WebJobs Dashboard in a couple seconds :)
