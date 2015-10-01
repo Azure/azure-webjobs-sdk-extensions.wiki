@@ -121,10 +121,12 @@ public class Article
 
 You can test your function locally by running your job and making a **POST** request to **http://localhost:65000/pocket/newarticle** passing test JSON:
 
+```javascript
 { 
   "Title": "WebHook Triggered WebJobs are Cool!",
   "Url": "http://awesomestuff.com/azure/webjobs",
   "Excerpt": "You really need to check this out..." 
 }
+```
 
 Now deploy your job to Azure.
