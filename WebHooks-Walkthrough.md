@@ -14,7 +14,7 @@ host.RunAndBlock();
 ```
 
 ### GitHub WebHook
-Let's write a WebHook function that we'll configure to work with GitHub. Add the following function to your project:
+Let's write a WebHook function that will be triggered whenever new GitHub issues are created or new comments are added. Add the following function to your project:
 
 ```csharp
 public class GitHub
@@ -29,7 +29,7 @@ public class GitHub
 }
 ```
 
-That's it. Now start up your project in debug mode, setting a breakpoint in the function. On startup, in the console output you'll see the JobHost is listening on localhost port 65000. Now use [PostMan](http://www.getpostman.com) to send a POST request to **http://localhost:65000/github/issues** to trigger the job using the following body:
+That's it. Now start up your project in debug mode, setting a breakpoint in the function. On startup, in the console output you'll see the JobHost is listening on localhost port 65000. Now use [PostMan](http://www.getpostman.com) or another client to send a POST request to **http://localhost:65000/github/issues** to trigger the job using the following body:
 
 ```javascript
 { 
@@ -40,21 +40,21 @@ That's it. Now start up your project in debug mode, setting a breakpoint in the 
 }
 ```
 
-Your function should be invoked. Now that you've tested this locally, you can **deploy to Azure** and actually hook GitHub up to your function. Note that when you deploy this to Azure, the SDK will automatically ensure that a valid port is used.
+Your function should be invoked. Now that you've tested this locally, you can **deploy to Azure** and actually hook GitHub up to your function. Note that when you deploy this to Azure, the SDK will automatically ensure that a valid port is used. When running locally the port is defaulted to 65000, but you can override that.
 
 To hook this up to GitHub:
 
-1. go to a repository you own and go into the WebHooks configuration section of your repo (e.g. navigate to "settings/hooks")
+1. go to a repository you own and go into the WebHooks configuration section of your repo (i.e. navigate to "settings/hooks")
 2. add a new WebHook
 3. set the URL to **https://{uid}:{pwd}@{yoursite}.scm.azurewebsites.net/api/continuouswebjobs/{jobname}/passthrough/github/issues**. See the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for details instructions on constructing this link
-4. leave the secret blank for now (well set that later in this walkthrough)
+4. leave the secret blank for now (well set that up later)
 5. select the "Let me select individual events" radio button
 6. select "issues" and "issue comments"
 7. save the WebHook
 
 At this point, assuming your WebJob is up and running, whenever you add new issues/comments in your repo, your job function will be invoked! You can verify the invocations by going to the Dashboard (e.g. https://{yoursite}.scm.azurewebsites.net/azurejobs/#/functions).
 
-At this point, the WebHook is only using basic auth for request authentication. Let's set our WebHook function up to use the [ASP.NET WebHooks SDK](http://blogs.msdn.com/b/webdev/archive/2015/09/04/introducing-microsoft-asp-net-webhooks-preview.aspx) to do authentication. First, pull in the **Microsoft.AspNet.WebHooks.Receivers.GitHub** prerelease nuget package. Then modify your startup code to use the **GitHubWebHookReceiver**:
+At this point, the WebHook is only using **basic auth** for request authentication. That might be good enough for many scenarios. However, the WebHooks extension also includes support for the [ASP.NET WebHooks SDK](http://blogs.msdn.com/b/webdev/archive/2015/09/04/introducing-microsoft-asp-net-webhooks-preview.aspx) which you can use do provider specific WebHook authentication. First, pull in the **Microsoft.AspNet.WebHooks.Receivers.GitHub** prerelease nuget package. Then modify your startup code to use the **GitHubWebHookReceiver**:
 
 ```csharp
 var config = new JobHostConfiguration();
