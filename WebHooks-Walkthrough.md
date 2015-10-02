@@ -84,14 +84,14 @@ Plug this same secret value into your GitHub WebHook (in the GitHub WebHooks UI)
 ### IFTTT WebHook ("If This Then That")
 In addition to being able to wire your WebHobs up directly to various providers, you can also use services like [IFTTT](http://ifttt.com). IFTTT supports a **huge** number of event sources that you can trigger on. As an example, we'll walk through creating a WebJob that will be triggered by IFTTT whenever you bookmark an article online using [Pocket](http://getpocket.com/).
 
-1. First, create an [IFTTT](http://ifttt.com) account (they have a free mode), and also a free [Pocket](http://getpocket.com/) account.
-2. You'll also want to install the Pocket browser extension. If you're using Chrome, here's an [install link](https://chrome.google.com/webstore/detail/save-to-pocket/niloccemoadcdkdjlinkgdfekeahmflj).
+1. First, create an [IFTTT](http://ifttt.com) account (they have a free mode), and also a free [Pocket](http://getpocket.com/) account
+2. You'll also want to install the Pocket browser extension. If you're using Chrome, here's an [install link](https://chrome.google.com/webstore/detail/save-to-pocket/niloccemoadcdkdjlinkgdfekeahmflj)
 3. Next, go to "My Recipes" in IFTTT, and click "Create Recipe"
 4. Choose **"Pocket"** as the "This" trigger channel, select the "Any new item" event and create the trigger
 5. Now configure the "That" action by choosing the **"Maker"** channel
 6. Select "Make web request" as the action
-7. Enter in the WebJobs WebHook URL (as you learned above), and have the job route end in something like **"pocket/newarticle"**. We'll create the corresponding WebJob soon.
-8. Finish the request properties by choosing Method: POST and Content-Type=application/json.
+7. Enter in the WebJobs WebHook URL (as you learned above), and have the job route end in **"pocket/newarticle"**. We'll create the corresponding WebJob soon.
+8. Finish the request properties by choosing Method=POST and Content-Type=application/json.
 9. In the Body editor, create a valid JSON document using the builder. Example below. 
 
 ```javascript
@@ -102,7 +102,7 @@ In addition to being able to wire your WebHobs up directly to various providers,
 }
 ```
 
-Now that we have IFTTT configured, we need to create the WebJob. Add a job function like the following to your project (binding to a custom POCO type):
+Now that we have IFTTT configured, we need to create the WebJob. Add the following job function to your project (binding to a custom POCO type):
 
 ```csharp
 public class Pocket
@@ -132,7 +132,7 @@ You can test your function locally by running your job and making a **POST** req
 }
 ```
 
-After you've deployed your new job to Azure, open your browser of choice where you've installed the Pocket extension, and browse to a page and bookmark using Pocket (click the little Pocket chevron button). In free mode, IFTTT will only poll pocket once every 15 minutes, so to get the trigger to happen now, click the **"Check Now"** button on your recipe. You should see your job invocation in the WebJobs Dashboard in a couple seconds :)
+After you've deployed your new job to Azure, open your browser of choice where you've installed the Pocket browser extension, browse to an interesting page on the internet, and bookmark it using Pocket (click the little Pocket chevron button). In free mode, IFTTT will only poll pocket once every 15 minutes, so to get the trigger to happen now, click the **"Check Now"** button on your recipe. You should see your job invocation in the WebJobs Dashboard in a couple seconds :)
 
 You now know all you need to hook your WebJobs up to the any of the **200+** trigger channels IFTTT supports. The possibilities are endless!
 
