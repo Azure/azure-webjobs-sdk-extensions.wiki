@@ -77,7 +77,9 @@ Finally, add the app setting that specifies the **shared secret** that will be u
   </appSettings>
 ```
 
-Plug this same secret value into your GitHub WebHook (in the GitHub WebHooks UI). GitHub will now use this secret to compute a hash of your request bodies, and will send that hash along via authentication headers. The **GitHubWebHookReceiver** we registered above will validate those headers before invoking your function. **Note**: that when running locally, to invoke your function on localhost, you'll now need to specify these same headers, or you'll see you'll get authentication errors. You can copy the headers from the GitHub WebHook request history for your WebHook, and add them to PostMan to issue your own local requests.
+Plug this same secret value into your GitHub WebHook (in the GitHub WebHooks UI). GitHub will now use this secret to compute a hash of your request bodies, and will send that hash along via authentication headers. The **GitHubWebHookReceiver** we registered above will validate those headers before invoking your function. Try adding some issue comments again - you'll see your function is invoked.
+
+**Note**: that when running locally, to invoke your function on localhost, you'll now need to specify these same headers, or you'll see you'll get authentication errors. You can copy the headers from the GitHub WebHook request history for your WebHook, and add them to PostMan to issue your own local requests.
 
 ### IFTTT WebHook ("If This Then That")
 In addition to being able to wire your WebHobs up directly to various providers, you can also use services like [IFTTT](http://ifttt.com). IFTTT supports a **huge** number of event sources that you can trigger on. As an example, we'll walk through creating a WebJob that will be triggered by IFTTT whenever you bookmark an article online using [Pocket](http://getpocket.com/).
