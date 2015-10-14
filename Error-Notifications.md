@@ -30,9 +30,9 @@ You can use the [IFTTT Maker Channel](http://ifttt.com/maker) for receiving exte
 
 Let's test the event. If you go to the [IFTTT Maker Channel](http://ifttt.com/maker) and select "How to trigger events", it will take you to a **test page** where you can enter your event info in the browser and trigger the event. Let's do this now:
 
-1. In the browser, click the **{event}** field and change it to our event name above **WebJobErrors**.
-2. In the JSON body edit box for **value1** enter a test value "**The back-end is on fire!**"
+1. In the browser, click the `{event}` field and change it to our event name above **WebJobErrors**.
+2. In the JSON body edit box for `value1` enter a test value "**The back-end is on fire!**"
 3. Hit the "**Test it**" button - you should receive a text message in a couple seconds :)
-4. Copy the full trigger URL for the event you just tested, since we'll need to add it as an app setting to your WebJob. The URL looks like this: **https://maker.ifttt.com/trigger/{event}/with/key/{your secret key}**
+4. Copy the full trigger URL for the event you just tested, since we'll need to add it as an app setting to your WebJob. The URL looks like this: `https://maker.ifttt.com/trigger/{event}/with/key/{key}`
 
 That's it. Now that IFTTT is configured, add the IFTTT event URL as an app setting using whatever key you want. In your WebJob code load it however you wish, and use it for the "WebNotificationUri" value in the sample error function above.
