@@ -42,7 +42,7 @@ You can use whatever mail client you want to send an email notification. One sim
 
 ```csharp
 public static void ErrorMonitor(
-    [ErrorTrigger("00:05:00", 3)] TraceFilter filter,
+    [ErrorTrigger("0:30:00", 10, Throttle = "1:00:00") TraceFilter filter,
     [SendGrid] SendGridMessage message)
 {
     StringBuilder builder = new StringBuilder();
