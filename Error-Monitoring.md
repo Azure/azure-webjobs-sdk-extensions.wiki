@@ -38,4 +38,23 @@ Let's test the event. If you go to the [IFTTT Maker Channel](http://ifttt.com/ma
 That's it. Now that IFTTT is configured, add the IFTTT event URL as an app setting using whatever key you want. In your WebJob code load it however you wish, and use it for the "WebNotificationUri" value in the sample error function above.
 
 ### Email Notifications
-You can use whatever mail client you want to send an email notification. One simple way is to use the SendGrid extension binding that is part of this library. An example use of SendGrid can be seen in the [extensions sample here](http://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/ExtensionsSample/Program.cs#L83).
+You can use whatever mail client you want to send an email notification. One simple way is to use the SendGrid extension binding that is part of this library. An example use of SendGrid can be seen in the [extensions sample here](http://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/ExtensionsSample/Program.cs#L83). You can also use the SendGrid binder as part of your error handler function to simplify sending an email. Here's an example that sends a detailed alert email:
+
+```csharp
+public static void ErrorMonitor(
+    [ErrorTrigger("00:05:00", 3)] TraceFilter filter,
+    [SendGrid] SendGridMessage message)
+{
+    StringBuilder builder = new StringBuilder();
+    builder.AppendLine(filter.Message);
+    builder.AppendLine();
+    foreach (TraceEvent traceEvent in filter.Traces.Reverse().Take(5))
+    {
+        builder.AppendLine(traceEvent.ToString());
+        builder.AppendLine();
+    }
+
+    message.Subject = "WebJobs Error Alert";
+    message.Text = builder.ToString();
+}
+```
