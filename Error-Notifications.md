@@ -23,5 +23,14 @@ You can use the [IFTTT Maker Channel](http://ifttt.com/maker) for receiving exte
 2. For the "This" trigger channel, choose "Maker"
 3. Configure the Maker trigger by selecting "Receive a web request"
 4. Choose an appropriate event name, e.g. "WebJobErrors"
-5. Configure the "That" action by choosing "SMS"
-6. Set the message body to template ""
+5. Configure the "That" action by choosing "SMS" and entering the mobile number to message
+6. Set the message body to template "**WebJob Error Notification {{Value1}}**". The "Value1" ingredient comes from the IFTTT dictated format for HTTP request triggers. We'll send a JSON property "Value1" in our payload, and IFTTT will fill in the template. 
+
+You can test your IFTTT event using Postman or another client to make the request. If you go to the [IFTTT Maker Channel](http://ifttt.com/maker) and select "How to trigger events", it will take you to a test page where you can enter your event info in the browser and trigger the event. Let's do this now:
+
+1. In the browser, click the **{event}** field and change it to our event name above **WebJobErrors**.
+2. In the JSON body edit box for **value1** enter a test value "The back-end is on fire!"
+3. Hit the "Test it" button - you should receive a text message in a couple seconds :)
+4. Copy the full trigger URL for the event you just tested, since we'll need to add it as an app setting to your WebJob
+
+That's it. Now that IFTTT is configured, add the IFTTT event URL as an app setting using whatever key you want. In your WebJob code load it however you wish, and use it for the "WebNotificationUri" value in the sample error function above.
