@@ -36,3 +36,6 @@ Let's test the event. If you go to the [IFTTT Maker Channel](http://ifttt.com/ma
 4. Copy the full trigger URL for the event you just tested, since we'll need to add it as an app setting to your WebJob. The URL looks like this: `https://maker.ifttt.com/trigger/{event}/with/key/{key}`
 
 That's it. Now that IFTTT is configured, add the IFTTT event URL as an app setting using whatever key you want. In your WebJob code load it however you wish, and use it for the "WebNotificationUri" value in the sample error function above.
+
+### Email Notifications
+You can use whatever mail client you want to send an email notification. One simple way is to use the SendGrid extension binding that is part of this library. An example use of SendGrid can be seen in the [extensions sample here](http://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/src/ExtensionsSample/Program.cs#L83).
