@@ -6,7 +6,7 @@ public static void ErrorMonitor(
 {
     // send Text notification using IFTTT
     string body = string.Format("{{ \"value1\": \"{0}\" }}", filter.Message);
-    HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, WebNotificationUri)
+    var request = new HttpRequestMessage(HttpMethod.Post, WebNotificationUri)
     {
         Content = new StringContent(body, Encoding.UTF8, "application/json")
     };
