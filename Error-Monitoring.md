@@ -59,4 +59,4 @@ public static void ErrorMonitor(
 }
 ```
 
-The SendGrid binding will send the email when the error handler completes. This example sends the email directly to SendGrid. You can of course also use whatever IFTTT mail channel you'd like, as detailed above. For example if you prefer to use [MailChimp](http://mailchimp.com/) or some other mail service that doesn't have a first class WebJobs SDK binding extension, you can go that route.
+The SendGrid binding will send the email when the error handler completes. This example sends the email **directly** to SendGrid without involving any "middle-man". You could also use IFTTT as detailed above which would allow you to use any IFTTT supported mail service. For example if you prefer to use [MailChimp](http://mailchimp.com/) or some other service that doesn't have a first class WebJobs SDK support, you can go that route.
