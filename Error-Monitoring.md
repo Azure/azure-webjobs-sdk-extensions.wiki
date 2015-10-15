@@ -6,7 +6,7 @@ As summarized in the [readme](https://github.com/Azure/azure-webjobs-sdk-extensi
 public static void ErrorMonitor(
     [ErrorTrigger("0:30:00", 10, Throttle = "1:00:00")] TraceFilter filter)
 {
-    // send Text notification using IFTTT
+    // send a Text notification using IFTTT
     string body = string.Format("{{ \"value1\": \"{0}\" }}", filter.Message);
     var request = new HttpRequestMessage(HttpMethod.Post, WebNotificationUri)
     {
