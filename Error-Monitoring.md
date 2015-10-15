@@ -1,6 +1,6 @@
 ### Overview
 
-As summarized in the [readme](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) you can apply the **ErrorTrigger** attribute to functions so they will be automatically invoked when errors pass certain thresholds. For example, here's a function that will be called whenever 10 errors occur within a 30 minute sliding window (throttled at a maximum of 1 notification per hour):
+As summarized in the [README](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) you can apply the **ErrorTrigger** attribute to functions so they will be automatically invoked when errors pass certain thresholds. For example, here's a function that will be called whenever 10 errors occur within a 30 minute sliding window (throttled at a maximum of 1 notification per hour):
 
 ```csharp
 public static void ErrorMonitor(
