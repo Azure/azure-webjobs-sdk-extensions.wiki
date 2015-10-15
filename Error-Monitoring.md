@@ -59,7 +59,7 @@ public static void ErrorMonitor(
 The SendGrid binding will send the email when the error handler completes. This example sends the email **directly** to SendGrid without involving any "middle-man". You could also use IFTTT as detailed above which would allow you to use any IFTTT supported mail service. For example if you prefer to use [MailChimp](http://mailchimp.com/) or some other service that doesn't have a first class WebJobs SDK support, you can go that route.
 
 ### TraceMonitor
-The mechanism that ErrorTrigger uses behind the scenes can also be used directly if you want more control or would like to set things up manually yourself. Each binding is creating a **TraceMonitor** configured with the options specified by the attribute, and adding it to the `JobHostConfiguration.Tracing.Tracers` TraceWriter collection. You can also do this manually yourself as part of your JobHost startup code:
+The mechanism that ErrorTrigger uses behind the scenes can also be used directly if you want more control or would like to set things up manually yourself. Each ErrorTrigger binding is creating a **TraceMonitor** configured with the options specified by the attribute, and adding it to the `JobHostConfiguration.Tracing.Tracers` TraceWriter collection. You can also do this manually yourself as part of your JobHost startup code:
 
 ```csharp
 config.UseCore();
