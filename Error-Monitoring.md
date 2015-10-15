@@ -21,7 +21,7 @@ That function makes a POST request to [IFTTT](https://ifttt.com) to trigger a re
 In addition to the above sliding window binding, ErrorTrigger also allows you to specify a custom TraceFilter **Type** (e.g. `[ErrorTrigger(typeof(MyFilter))]`) which allows you to use your own filtering logic to trigger notifications. ErrorTrigger supports binding to the following parameter types:
 
 * **TraceFilter** - to the TraceFilter that triggered the notification. You have access to all the TraceEvents and other details.
-* **IEnumerable<TraceEvent>** - the collection of TraceEvents that triggered the notification
+* **IEnumerable<<TraceEvent>>** - the collection of TraceEvents that triggered the notification
 * **TraceEvent** - the last TraceEvent that occurred (i.e. the most recent)
 
 ### IFTTT Event Notifications
