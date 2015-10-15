@@ -62,7 +62,7 @@ var traceMonitor = new TraceMonitor()
     .Filter(new SlidingWindowTraceFilter(TimeSpan.FromMinutes(5), 3))
     .Filter(p =>
     {
-        FunctionInvocationException fex = p.Exception as FunctionInvocationException;
+        var fex = p.Exception as FunctionInvocationException;
         return fex != null &&
                fex.MethodName == "ExtensionsSample.FileSamples.ImportFile";
     }, "ImportFile Job Failed")
