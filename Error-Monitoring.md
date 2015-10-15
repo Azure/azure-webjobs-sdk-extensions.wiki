@@ -79,3 +79,20 @@ config.Tracing.Tracers.Add(traceMonitor);
 As you can see, TraceMonitors are created by chaining together one or more **Filters** and **Subscribers** via a fluent interface. A TraceMonitor inherits from TraceWriter. When added to the Tracers collection, the JobHost will route trace events through them, giving them a chance to inspect, filter and act upon events. TraceFilters are responsible for inspecting events and aggregating them as needed. They will then trigger notification when their threshold is reached (e.g. sliding window error count, function name match, etc.). Subscribers are simply actions taking a TraceFilter instance and performing whatever action they need, e.g. alert notifications, etc.
 
 TraceMonitors (and ErrorTrigger functions) will receive events **as long as the JobHost is running**. Errors occurring _before_ the JobHost is up and running will not be processed (but are still logged to the standard error log). For example, errors occurring outside of the WebJobs SDK (e.g. if the Continuous WebJob host fails to start) happen _before _the SDK is even running, so are not visible to TraceMonitors. TraceMonitor/EventTrigger monitoring is designed to handle **steady state errors** that occur while the WebJob is up and running. When a particular job function fails, the error(s) are logged but the host continues running. It's these errors that TraceMonitor/EventTrigger provide insights into.
+
+In addition to handling general unhandled errors, you can also use the **TraceWriter binding** to log your own TraceEvents/Errors as needed to trigger alerts. Consider the following function:
+
+```csharp
+public static void ProcessMessage(
+    [QueueTrigger("messages")] string body,
+    TraceWriter trace)
+{
+    . . .
+
+    TraceEvent error = new TraceEvent(TraceLevel.Error, "Something bad detected");
+    error.Properties.Add("ErrorInfo", "Some Custom Error Info");
+    trace.Trace(error);
+}
+```
+
+Any errors written to the TraceWriter will flow through all registered TraceMonitors. You can use this to trigger alerts as needed. A TraceEvent can also include additional **custom properties** (`TraceEvent.Properties`), which can be inspected by TraceFilters do conditional aggregation/alerting.
