@@ -101,4 +101,4 @@ public static void ProcessMessage(
 }
 ```
 
-Any errors written to the TraceWriter will flow through all registered TraceMonitors. You can use this to trigger alerts as needed. A TraceEvent can also include additional **custom properties** (`TraceEvent.Properties`), which can be inspected by TraceFilters do conditional aggregation/alerting.
+Any errors written to the TraceWriter will flow through all registered TraceMonitors (including those created by ErrorTrigger bindings). You can use this to trigger alerts as needed. A TraceEvent can also include additional **custom properties** (`TraceEvent.Properties`), which can be inspected by TraceFilters do conditional aggregation/alerting.
