@@ -18,6 +18,12 @@ public static void ErrorMonitor(
 
 That function makes a POST request to [IFTTT](https://ifttt.com) to trigger a recipe that will send a **text message alert** to a mobile phone. Below we'll walk through the details of setting that up end to end. We'll also look at a few ways to send email notifications.
 
+In addition to the above sliding window binding, ErrorTrigger also allows you to specify a custom TraceFilter Type (e.g. `[ErrorTrigger(typeof(MyFilter))]`) which allows you to use your own filtering to trigger notifications. ErrorTrigger supports binding to the following parameter types:
+
+* **TraceFilter** - to the TraceFilter that triggered the notification. You have access to all the TraceEvents and other details.
+* **IEnumerable<TraceEvent>** - the collection of TraceEvents that triggered the notification
+* **TraceEvent** - the last TraceEvent that occurred (i.e. the most recent)
+
 ### IFTTT Event Notifications
 You can use the [IFTTT Maker Channel](http://ifttt.com/maker) for receiving external events via HTTP POST. That's what the above function does - when the error trigger fires, it sends a simple POST request to IFTTT, to an event trigger that was previously configured. The beauty of this is that once you set the event up, you can use IFTTT to configure the action to be whatever you want, choosing from their vast array of channels. For example you can send a **text** message, **email**, make a **phone** call, etc. We'll now walk through the simple steps required to set up an SMS text alert.
 
