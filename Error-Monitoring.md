@@ -45,17 +45,8 @@ public static void ErrorMonitor(
     [ErrorTrigger("0:30:00", 10, Throttle = "1:00:00") TraceFilter filter,
     [SendGrid] SendGridMessage message)
 {
-    StringBuilder builder = new StringBuilder();
-    builder.AppendLine(filter.Message);
-    builder.AppendLine();
-    foreach (TraceEvent traceEvent in filter.Traces.Reverse().Take(5))
-    {
-        builder.AppendLine(traceEvent.ToString());
-        builder.AppendLine();
-    }
-
     message.Subject = "WebJobs Error Alert";
-    message.Text = builder.ToString();
+    message.Text = filter.GetDetailedMessage(5)
 }
 ```
 
