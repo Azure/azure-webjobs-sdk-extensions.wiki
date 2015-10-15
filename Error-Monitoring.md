@@ -18,7 +18,7 @@ public static void ErrorMonitor(
 
 That function makes a POST request to [IFTTT](https://ifttt.com) to trigger a recipe that will send a **text message alert** to a mobile phone. The notification sections below walk through the details of setting that up end to end, as well as showing a few ways to send email notifications.
 
-In addition to the above sliding window binding, ErrorTrigger also allows you to specify a custom TraceFilter Type (e.g. `[ErrorTrigger(typeof(MyFilter))]`) which allows you to use your own filtering to trigger notifications. ErrorTrigger supports binding to the following parameter types:
+In addition to the above sliding window binding, ErrorTrigger also allows you to specify a custom TraceFilter **Type** (e.g. `[ErrorTrigger(typeof(MyFilter))]`) which allows you to use your own filtering logic to trigger notifications. ErrorTrigger supports binding to the following parameter types:
 
 * **TraceFilter** - to the TraceFilter that triggered the notification. You have access to all the TraceEvents and other details.
 * **IEnumerable<TraceEvent>** - the collection of TraceEvents that triggered the notification
