@@ -89,7 +89,7 @@ public static void ProcessMessage(
 {
     . . .
 
-    TraceEvent error = new TraceEvent(TraceLevel.Error, "Something bad detected");
+    TraceEvent error = new TraceEvent(TraceLevel.Error, "Error detected");
     error.Properties.Add("ErrorInfo", "Some Custom Error Info");
     trace.Trace(error);
 }
