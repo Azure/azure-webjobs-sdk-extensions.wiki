@@ -49,7 +49,7 @@ To hook this up to GitHub:
 3. set the URL to **https://{uid}:{pwd}@{yoursite}.scm.azurewebsites.net/api/continuouswebjobs/{jobname}/passthrough/github/issues**. See the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for details instructions on constructing this link
 4. leave the secret blank for now (well set that up later)
 5. select the "Let me select individual events" radio button
-6. select "issues" and "issue comments"
+6. select "Issues" and "Issue comment"
 7. save the WebHook
 
 At this point, assuming your WebJob is up and running, whenever you add new issues/comments in your repo, your job function will be invoked! You can verify the invocations by going to the Dashboard (e.g. https://{yoursite}.scm.azurewebsites.net/azurejobs/#/functions).
