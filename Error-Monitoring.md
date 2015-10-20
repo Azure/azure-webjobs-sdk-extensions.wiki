@@ -48,11 +48,11 @@ You can use whatever mail client you want to send an email notification. One sim
 
 ```csharp
 public static void ErrorMonitor(
-    [ErrorTrigger("0:30:00", 10, Throttle = "1:00:00") TraceFilter filter,
+    [ErrorTrigger("0:30:00", 10, Throttle = "1:00:00")] TraceFilter filter,
     [SendGrid] SendGridMessage message)
 {
     message.Subject = "WebJobs Error Alert";
-    message.Text = filter.GetDetailedMessage(5)
+    message.Text = filter.GetDetailedMessage(5);
 }
 ```
 
