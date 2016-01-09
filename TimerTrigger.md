@@ -1,6 +1,6 @@
 The [README](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) gives an overview of TimerTrigger and its use. Below we cover some of the internal details as well as some of the advanced configuration options.
 
-## Scheduling + Function Duration
+## Scheduling
 
 TimerTrigger creates an in process timer for your function, based on the schedule you specified. The timer begins immediately on startup, with the interval until the next execution set based on when your function was last executed. When the interval expires, your function is invoked. TimerTrigger keeps track of executions by writing history to the local file system, ensuring that schedules can be maintained in the face of process crashes or node restarts.
 
