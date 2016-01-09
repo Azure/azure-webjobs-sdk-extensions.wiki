@@ -2,9 +2,9 @@ The [README](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/R
 
 ## Scheduling
 
-TimerTrigger creates an in process timer for your function, based on the schedule you specified. The timer begins immediately on startup, with the interval until the next execution set based on when your function was last executed. When the interval expires, your function is invoked. TimerTrigger keeps track of executions by writing history to the local file system, ensuring that schedules can be maintained in the face of process crashes or node restarts.
+For each of your TimerTrigger functions, an in process timer is created based on the schedule you specified. The timer begins immediately on startup, with the interval until the next execution set based on when your function was last executed. When the interval expires, your function is invoked. TimerTrigger keeps track of executions by writing history to the local file system, ensuring that schedules can be maintained in the face of process crashes or node restarts.
 
-If your function execution takes longer than the timer interval, another execution won't be triggered until after the current invocation completes. The next execution is scheduled after the execution completes. You can see this in the code here. You can prove this to yourself by trying a simple local example - create a function that runs every 5 seconds, and put a sleep in there for a minute. You won't see another function start until the first finishes.
+If your function execution takes longer than the timer interval, another execution won't be triggered until after the current invocation completes. The next execution is scheduled after the current execution completes.
 
 ## Singleton Locks
 
