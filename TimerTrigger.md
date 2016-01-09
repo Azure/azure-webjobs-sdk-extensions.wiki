@@ -1,5 +1,11 @@
 The [README](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) gives an overview of TimerTrigger and its use. Below we cover some of the internal details as well as some of the advanced configuration options.
 
+## Scheduling + Function Duration
+
+TimerTrigger creates an in process timer for your function, based on the schedule you specified. The timer begins immediately on startup, with the interval until the next execution set based on when your function was last executed. When the interval expires, your function is invoked. TimerTrigger keeps track of executions by writing history to the local file system, ensuring that schedules can be maintained in the face of process crashes or node restarts.
+
+If your function execution takes longer than the timer interval, another execution won't be triggered until after the current invocation completes. The next execution is scheduled after the execution completes. You can see this in the code here. You can prove this to yourself by trying a simple local example - create a function that runs every 5 seconds, and put a sleep in there for a minute. You won't see another function start until the first finishes.
+
 ## Singleton Locks
 
 Behind the scenes, TimerTrigger uses the **Singleton** feature of the WebJobs SDK to ensure that only a single instance of your triggered function is running at any given time. When the JobHost starts up, for each of your TimerTrigger functions a **blob lease** (the Singleton Lock) is taken. This distrubuted lock ensures that only a single instance of your scheduled function is running at any time. If the blob for that function is not currently leased, the function will acquire the lease and start running on schedule immediately. If the blob lease cannot be acquired, it generally means that another instance of that function is running, so the function is not started in the current host. When this happens, the host will continue to periodically check to see if it can acquire the lease. This is done as a sort of "recovery" mode to ensure that when running steady state, if an instance goes down, another instance notice and pick up where the other left off.
