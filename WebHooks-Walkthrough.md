@@ -1,6 +1,8 @@
 ### Overview
 By using the **Microsoft.Azure.WebJobs.Extensions.WebHooks** prerelease package, you can write job functions that will be triggered by WebHook HTTP requests. Please see the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-extensions/blob/master/README.md) for an overview of the WebHooks support. This page will walk you step by step through setting up a WebHook triggered WebJob.
 
+**Note:** WebHook support remains in beta because the security model isn't finalized. In the steps below, you'll see that the hook URLs use **basic auth** (i.e. your publishing credentials). This is required because WebJobs run behind the SCM endpoint of Azure WebApps. This is OK for some limited scenarios, and is the same way Azure Scheduler jobs work currently with WebJobs. You should only use such a URL in a service you completely trust/own.
+
 Once you've pulled the WebHooks extension package into your project, modify your startup code to call "UseWebHooks" to load the extension:
 
 ```csharp
