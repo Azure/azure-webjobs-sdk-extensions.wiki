@@ -1,3 +1,6 @@
+**** PRELEASE *** 
+(The docs and the associated classes are under construction) 
+
 
 A proper binding extension should:
 * detect %% patterns and index time and resolve them with the INameResolver
