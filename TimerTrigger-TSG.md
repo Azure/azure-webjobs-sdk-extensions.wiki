@@ -37,3 +37,18 @@ Note that this is really only an issue when running locally. In Azure, if the Jo
 Note that when running in production, you'll want to restore the default configuration settings. While using a shorter lease time facilitates local development, with a shorter lease there are also more **lease renewals** required when running at steady state, which is why the default of 60 seconds was chosen. The listener then only needs to attempt to renew the lease every 30 seconds or so (it starts trying at half the expiry), reducing storage calls.
 
 Also note that if you're sharing the same **storage account** between your local development and production deployment, the Singleton locks (blob leases) will be shared. This means that when starting your JobHost locally, on startup it will be competing with the instances running in Azure for the lock leases. Generally that will mean that the local function instance will not start because there is another instance running. To get around this, you can either use a separate storage account for local development (which is a good practice anyways), or perhaps stop the job running in Azure.
+
+## Troubleshooting
+
+As mentioned above, timer triggers rely on blob leases for proper operation. A lease is taken for each timer trigger function, and are renewed automatically behind the scenes. If the host is healthy, these renewals will succeed without issue. However there are ways your code might cause issues with the host and prevent the renewals from occurring in time, resulting in lost lease errors, e.g.:
+
+```
+Singleton lock renewal failed for blob 'my-storage/MyApp.Functions.MyTimerTrigger.Listener' with error code 409: LeaseIdMismatchWithLeaseOperation. The last successful renewal completed at 0001-01-01T00:00:00Z (-2147483648 milliseconds ago) with a duration of 0 milliseconds. The lease period was 60000 milliseconds.
+```
+
+If you are experiencing these issues, there are things for you to check:
+
+- ensure that your host isn't maxing out CPU. If the host instance is redlining, the background renewal tasks will fail to run, resulting in lease errors like the abvove
+- if your function(s) are async, ensure that you're following correct async coding practices. -	Any calls to .Wait() or .Result or .GetAwaiter().GetResult() are troublesome, as they block threads, which again can prevent the background renewal tasks from running. Ensure your async functions are "async all the way down"
+- ensure you're using asynchronous APIs for any IO operations. Synchronous/blocking IO is roublesome
+- look for other ways you may be overloading the host. Are you running too many functions on a single instance, stressing the host? Can you break things out?
