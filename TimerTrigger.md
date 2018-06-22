@@ -43,10 +43,7 @@ Also note that if you're sharing the same **storage account** between your local
 As mentioned above, timer triggers rely on blob leases for proper operation. A lease is taken for each timer trigger function, and are renewed automatically behind the scenes. If the host is healthy, these renewals will succeed without issue. However there are ways your code might cause issues with the host and prevent the renewals from occurring in time, resulting in lost lease errors, e.g.:
 
 ```
-Singleton lock renewal failed for blob 'my-storage/MyApp.Functions.MyTimerTrigger.Listener'
-with error code 409: LeaseIdMismatchWithLeaseOperation. The last successful renewal completed
-at 0001-01-01T00:00:00Z (-2147483648 milliseconds ago) with a duration of 0 milliseconds.
-The lease period was 60000 milliseconds.
+Singleton lock renewal failed for blob 'my-storage/MyApp.Functions.MyTimerTrigger.Listener' with error code 409: LeaseIdMismatchWithLeaseOperation. The last successful renewal completed at 0001-01-01T00:00:00Z (-2147483648 milliseconds ago) with a duration of 0 milliseconds. The lease period was 60000 milliseconds.
 ```
 
 If you are experiencing these issues, there are things for you to check:
