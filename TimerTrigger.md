@@ -40,15 +40,18 @@ Also note that if you're sharing the same **storage account** between your local
 
 ## Troubleshooting
 
-As mentioned above, timer triggers rely on blob leases for proper operation. A lease is taken for each timer trigger function, and are renewed automatically behind the scenes. If the host is healthy, these renewals will succeed without issue. However there are ways your code might cause issues with the host and prevent the renewals from occurring in time, resulting in lost lease errors, e.g.:
+As mentioned above, timer triggers rely on **blob leases** for proper operation. A lease is taken for each timer trigger function, and are renewed automatically behind the scenes. If the host is healthy, these renewals will succeed without issue. However there are ways your code might cause issues with the host and prevent the renewals from occurring in time, resulting in **lost lease errors**, e.g.:
 
 ```
-Singleton lock renewal failed for blob 'my-storage/MyApp.Functions.MyTimerTrigger.Listener' with error code 409: LeaseIdMismatchWithLeaseOperation. The last successful renewal completed at 0001-01-01T00:00:00Z (-2147483648 milliseconds ago) with a duration of 0 milliseconds. The lease period was 60000 milliseconds.
+Singleton lock renewal failed for blob 'my-storage/MyApp.Functions.MyTimerTrigger.Listener'
+    with error code 409: LeaseIdMismatchWithLeaseOperation. The last successful renewal completed
+    at 0001-01-01T00:00:00Z (-2147483648 milliseconds ago) with a duration of 0 milliseconds. The
+    lease period was 60000 milliseconds.
 ```
 
 If you are experiencing these issues, there are things for you to check:
 
-- ensure that your host isn't maxing out CPU. If the host instance is redlining, the background renewal tasks will fail to run, resulting in lease errors like the abvove
-- if your function(s) are async, ensure that you're following correct async coding practices. -	Any calls to .Wait() or .Result or .GetAwaiter().GetResult() are troublesome, as they block threads, which again can prevent the background renewal tasks from running. Ensure your async functions are "async all the way down"
-- ensure you're using asynchronous APIs for any IO operations. Synchronous/blocking IO is roublesome
+- ensure that your host isn't maxing out CPU. If the host instance is redlining, the background renewal tasks will fail to run, resulting in lease errors like the above.
+- if your function(s) are async, ensure that you're following correct async coding practices. -	Any calls to `Task.Wait()` or `Task.Result` or `Task.GetAwaiter().GetResult()` are troublesome, as they block threads, which again can prevent the background renewal tasks from running. Ensure your async functions are "async all the way down".
+- ensure you're using asynchronous APIs for any IO operations. Synchronous/blocking IO is roublesome.
 - look for other ways you may be overloading the host. Are you running too many functions on a single instance, stressing the host? Can you break things out?
