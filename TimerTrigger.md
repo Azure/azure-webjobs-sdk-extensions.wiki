@@ -53,5 +53,5 @@ If you are experiencing these issues, there are things for you to check:
 
 - ensure that your host isn't maxing out CPU. If the host instance is redlining, the background renewal tasks will fail to run, resulting in lease errors like the above.
 - if your function(s) are async, ensure that you're following correct async coding practices. -	Any calls to `Task.Wait()` or `Task.Result` or `Task.GetAwaiter().GetResult()` are troublesome, as they block threads, which again can prevent the background renewal tasks from running. Ensure your async functions are "async all the way down".
-- ensure you're using asynchronous APIs for any IO operations. Synchronous/blocking IO is roublesome.
+- ensure you're using asynchronous APIs for any IO operations. Synchronous/blocking IO is troublesome.
 - look for other ways you may be overloading the host. Are you running too many functions on a single instance, stressing the host? Can you break things out?
